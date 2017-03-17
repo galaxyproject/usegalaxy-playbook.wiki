@@ -1,0 +1,15 @@
+usegalaxy Admin Documentation
+=============================
+
+This documentation is not Galaxy Admin Documentation, it is for people who update and maintain the Galaxy Project's "Main" public Galaxy server at [usegalaxy.org](https://usegalaxy.org). Sources for Galaxy Admin documentation:
+
+- [Galaxy Admin Docs](http://docs.galaxyproject.org/en/master/admin/)
+- [Older Galaxy Admin Docs](http://usegalaxy.org/production)
+
+However, this playbook, and the documentation in this wiki, may serve as a useful reference for other admins deploying/maintaining a Galaxy server.
+
+Table of Contents
+-----------------
+
+- [[Updating Galaxy]]
+- [[Running the Installer App]] (for tool installs)

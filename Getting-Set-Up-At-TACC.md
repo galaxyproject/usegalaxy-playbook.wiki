@@ -27,3 +27,39 @@ Don't forget to recursively clone the playbook:
 ```console
 $ git clone --recursive https://github.com/galaxyproject/usegalaxy-playbook.git
 ```
+
+It's very useful to have `pass` set up over on galaxy04 so you don't have to use your clipboard to manage the vault password. `pass` is already installed, so all you need to do is clone the password store to `~/.password-store` and set up `gpg-agent` by adding to your shell startup files:
+
+```bash
+gpg_agent_info="${HOME}/.gnupg/gpg-agent-info"
+
+start_gpg_agent() {
+    eval $(gpg-agent --daemon --write-env-file $gpg-agent-info --log-file ${HOME}/.gnupg/gpg-agent.log)
+}
+
+if [ -f $gpg-agent-info ]; then
+    . $gpg_agent_info
+    export GPG_AGENT_INFO
+    [ "$(ps -p $(echo $GPG_AGENT_INFO | awk -F: '{print $2}') -o comm=)" != 'gpg-agent' ] && start_gpg_agent
+else
+    start_gpg_agent
+fi
+```
+
+This allows you to run Ansible like:
+
+```console
+$ pass ansible/vault/usegalaxy | ansible-playbook --vault=/bin/cat ...
+```
+
+A handy alias might be:
+
+```bash
+alias use-playbook='pass ansible/vault/usegalaxy | ansible-playbook --vault=/bin/cat'
+```
+
+Then use with (for example):
+
+```console
+$ use-playbook -i stage/inventory galaxy_configs.yml
+```

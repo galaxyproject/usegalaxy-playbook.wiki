@@ -11,5 +11,6 @@ However, this playbook, and the documentation in this wiki, may serve as a usefu
 Table of Contents
 -----------------
 
+- [[Getting Set Up At TACC]]
 - [[Updating Galaxy]]
 - [[Running the Installer App]] (for tool installs)

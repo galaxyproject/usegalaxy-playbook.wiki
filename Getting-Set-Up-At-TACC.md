@@ -112,5 +112,5 @@ ansible-env() {
 Like so:
 
 ```console
-$ ansible-env test update
+$ ansible-env test update [additional ansible-playbook options...]
 ```

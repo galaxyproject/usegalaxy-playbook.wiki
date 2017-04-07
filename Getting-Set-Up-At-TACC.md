@@ -84,6 +84,7 @@ ansible-env() {
     if [ -z "$1" -o ! -f "env/${env}/${1}.yml" ]; then
         for playbook in env/${env}/*.yml; do
             playbook=$(basename $playbook .yml)
+            echo "$playbook" | grep -q '^_' && continue
             [ -z "$playbooks" ] && playbooks="$playbook" || playbooks="$playbooks|$playbook"
         done
         echo "usage: ansible-env $env $playbooks"

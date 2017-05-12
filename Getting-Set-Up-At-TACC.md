@@ -94,10 +94,10 @@ ansible-env() {
         shift
     fi
     case $(basename $PWD) in
-        usegalaxy-playbook)
+        *usegalaxy*)
             parent=usegalaxy
             ;;
-        infrastructure-playbook)
+        *infrastructure*)
             parent=infrastructure
             ;;
         *)

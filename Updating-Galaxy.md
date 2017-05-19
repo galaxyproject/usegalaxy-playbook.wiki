@@ -1,6 +1,4 @@
-# Before you begin
-
-[[Getting Set Up At TACC]]
+Before you begin see [[Getting Set Up At TACC]]
 
 # Test
 

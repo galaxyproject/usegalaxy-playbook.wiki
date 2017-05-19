@@ -1,5 +1,3 @@
-# Installing tools on Main
-
 Before you begin see [[Getting Set Up At TACC]]
 
 ## Run the installer

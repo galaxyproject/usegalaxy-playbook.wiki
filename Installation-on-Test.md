@@ -1,4 +1,4 @@
-Installing tools on Test
+# Installing tools on Test
 
 Before you begin see [[Getting Set Up At TACC]]
 

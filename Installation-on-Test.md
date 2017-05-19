@@ -1,8 +1,6 @@
-# Before you begin
+Installing tools on Test
 
-[[Getting Set Up At TACC]]
-
-# Test
+Before you begin see [[Getting Set Up At TACC]]
 
 ## Run the installer
 

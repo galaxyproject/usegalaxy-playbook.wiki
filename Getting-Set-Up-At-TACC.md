@@ -16,10 +16,18 @@ Now `ssh galaxy04.tacc.utexas.edu`.
 
 Install Ansible:
 
+**2017-06-01: The playbook is in a state of transition:** During this period, you will need both Ansible <2.2 and Ansible >= 2.2. 2.3 should work, but you'll see the warning `[WARNING]: Removed restricted key from module data: ansible_docker_gwbridge = ...` until 2.3.1 is released due to ansible/ansible#20521.
+
+Create virtualenvs like so:
+
 ```console
+$ virtualenv ansible-2.1
 $ virtualenv ansible
+$ . ./ansible-2.1/bin/activate
+(ansible-2.1)$ pip install 'ansible<2.2'
+(ansible-2.1)$ deactivate
 $ . ./ansible/bin/activate
-(ansible)$ pip install 'virtualenv<2.2'
+(ansible)$ pip install ansible
 ```
 
 Don't forget to recursively clone the playbook:
@@ -64,7 +72,7 @@ Then use with (for example):
 $ use-playbook -i stage/inventory galaxy_configs.yml
 ```
 
-Or you can use this shell function:
+For the new (`reorg` branch) version of the playbook you can use this shell function:
 
 ```bash
 ansible-env() {
@@ -115,3 +123,5 @@ Like so:
 ```console
 $ ansible-env test update [additional ansible-playbook options...]
 ```
+
+Run without args to see available environments. Run with an environment arg but without an operation arg to see available operations.

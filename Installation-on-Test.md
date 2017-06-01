@@ -15,7 +15,7 @@ $ docker run --rm -v /cvmfs:/cvmfs -p 127.0.0.1:8808:8888 galaxy/test_installer
 
 Go to https://test-installer.galaxyproject.org/ and install tools as normal.
 
-## Fix permissions
+## Custodial tasks
 
 Conda can install things with less-than-world-readable permissions, which will cause the Galaxy user to be unable to read them, since the CVMFS client mounts everything as the `cvmfs` user. You can fix this with:
 
@@ -23,6 +23,12 @@ Conda can install things with less-than-world-readable permissions, which will c
 ^C (to stop Galaxy)
 $ find /cvmfs/test.galaxyproject.org/deps/_conda/pkgs /cvmfs/test.galaxyproject.org/deps/_conda/envs -perm -u+r -not -perm -o+r -not -type l -print0 | xargs -0 chmod o+r
 $ find /cvmfs/test.galaxyproject.org/deps/_conda/pkgs /cvmfs/test.galaxyproject.org/deps/_conda/envs -perm -u+rx -not -perm -o+rx -not -type l -print0 | xargs -0 chmod o+rx
+```
+
+Next, clean downloaded tarballs with:
+
+```sh-session
+$ /cvmfs/test.galaxyproject.org/deps/_conda/bin/conda clean --tarballs
 ```
 
 ## Finalize CVMFS transaction

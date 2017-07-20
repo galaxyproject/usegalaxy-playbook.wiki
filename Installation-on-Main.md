@@ -42,6 +42,8 @@ $ logout
 
 ## Update CVMFS stratum 1 servers, local caches, and restart Galaxy
 
+See the [[Getting Set Up At TACC]] page for the `ansible-env` function. Run:
+
 ```sh-session
-$ pass ansible/vault/usegalaxy | ansible-playbook -i production/inventory galaxy.yml --vault-password-file=/bin/cat --tags=no-update
+$ ansible-env main snapshot
 ```

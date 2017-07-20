@@ -43,7 +43,7 @@ $ logout
 
 ## Update CVMFS stratum 1 servers, local caches, and restart Galaxy
 
-**From the `reorg` branch** of this playbook **using Ansible >= 2.2** (see the [[Getting Set Up At TACC]] page for the `ansible-env` function):
+See the [[Getting Set Up At TACC]] page for the `ansible-env` function. Run:
 
 ```sh-session
 $ ansible-env test snapshot

@@ -15,3 +15,4 @@ Table of Contents
 - [[Updating Galaxy]]
 - [[Installation on Main]] (for Main tool installs)
 - [[Installation on Test]] (for Test tool installs)
+- [[Updating Static Content]] (e.g. the welcome page)

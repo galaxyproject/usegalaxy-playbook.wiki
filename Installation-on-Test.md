@@ -56,8 +56,17 @@ If the tool wrapper uses `$GALAXY_SLOTS`, edit `env/test/templates/galaxy/config
 
 ## Update CVMFS stratum 1 servers, local caches, and restart Galaxy
 
-See the [[Getting Set Up At TACC]] page for the `ansible-env` function. Run:
+See the [[Getting Set Up At TACC]] page for the `ansible-env` function.
+
+If a `job_conf.xml` change was *not* made, run:
 
 ```sh-session
 $ ansible-env test snapshot
+```
+
+If a `job_conf.xml` change *was* made, run:
+
+```sh-session
+$ ansible-env test snapshot --tags=no-restart
+$ ansible-env test config
 ```

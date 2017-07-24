@@ -40,10 +40,32 @@ $ cvmfs_server publish -a galaxy_16.04.04863c8.1 -m 'Installed/Updated Foo Tool'
 $ logout
 ```
 
+## Determine tool requirements
+
+If the tool wrapper uses `$GALAXY_SLOTS`, edit `env/main/templates/galaxy/config/job_conf.xml.j2` and add an entry for the tool to run on the multi partition, e.g. (copy from from other multi tools):
+
+```xml
+    <tools>
+        ...
+        <!-- multi/stampede jobs -->
+        ...
+        <tool id="SHORT_TOOL_ID" destination="dynamic_local_stampede_select_dynamic_walltime" handler="multi_handlers"  resources="local_or_stampede"/>
+    </tools>
+```
+
 ## Update CVMFS stratum 1 servers, local caches, and restart Galaxy
 
-See the [[Getting Set Up At TACC]] page for the `ansible-env` function. Run:
+See the [[Getting Set Up At TACC]] page for the `ansible-env` function.
+
+If a `job_conf.xml` change was *not* made, run:
 
 ```sh-session
 $ ansible-env main snapshot
+```
+
+If a `job_conf.xml` change *was* made, run:
+
+```sh-session
+$ ansible-env main snapshot --tags=no-restart
+$ ansible-env main config
 ```

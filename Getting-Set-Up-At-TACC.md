@@ -38,7 +38,7 @@ It's very useful to have `pass` set up over on galaxy04 so you don't have to use
 gpg_agent_info="${HOME}/.gnupg/gpg-agent-info"
 
 start_gpg_agent() {
-    eval $(gpg-agent --daemon --write-env-file $gpg-agent-info --log-file ${HOME}/.gnupg/gpg-agent.log)
+    eval $(gpg-agent --daemon --write-env-file $gpg_agent_info --log-file ${HOME}/.gnupg/gpg-agent.log)
 }
 
 if [ -f $gpg-agent-info ]; then

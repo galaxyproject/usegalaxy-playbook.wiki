@@ -8,7 +8,7 @@ Make sure nobody is running a docker container before restarting the service (e.
 $ ssh g2main@cvmfs0-tacc0.galaxyproject.org
 $ cvmfs_server transaction main.galaxyproject.org
 $ systemctl restart docker.service
-$ docker run --rm -v /cvmfs:/cvmfs -p 127.0.0.1:8818:8888 galaxy/main_installer
+$ docker run --rm -v /cvmfs:/cvmfs -v /galaxy-repl:/galaxy-repl:ro -p 127.0.0.1:8818:8888 galaxy/main_installer
 ```
 
 ## Install Tools

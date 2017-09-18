@@ -35,7 +35,7 @@ $ git clone --recursive https://github.com/galaxyproject/usegalaxy-playbook.git
 It's very useful to have `pass` set up over on galaxy04 so you don't have to use your clipboard to manage the vault password. `pass` is already installed, so all you need to do is clone the password store to `~/.password-store` and set up `gpg-agent` by adding to your shell startup files:
 
 ```bash
-gpg_agent_info="${HOME}/.gnupg/gpg-agent-info"
+gpg_agent_info="${HOME}/.gnupg/gpg_agent_info"
 
 start_gpg_agent() {
     eval $(gpg-agent --daemon --write-env-file $gpg_agent_info --log-file ${HOME}/.gnupg/gpg-agent.log)
@@ -49,6 +49,9 @@ else
     start_gpg_agent
 fi
 ```
+
+You also need to import your public and private gpg keys onto the galaxy04. Guide [here](https://www.phildev.net/pgp/gpg_moving_keys.html)
+
 
 This allows you to run Ansible like:
 

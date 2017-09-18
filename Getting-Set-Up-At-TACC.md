@@ -41,7 +41,7 @@ start_gpg_agent() {
     eval $(gpg-agent --daemon --write-env-file $gpg_agent_info --log-file ${HOME}/.gnupg/gpg-agent.log)
 }
 
-if [ -f $gpg-agent-info ]; then
+if [ -f $gpg_agent_info ]; then
     . $gpg_agent_info
     export GPG_AGENT_INFO
     [ "$(ps -p $(echo $GPG_AGENT_INFO | awk -F: '{print $2}') -o comm=)" != 'gpg-agent' ] && start_gpg_agent

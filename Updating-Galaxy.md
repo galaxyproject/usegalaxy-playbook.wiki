@@ -7,11 +7,16 @@ The branch that Galaxy is running is configured in `stage/group_vars/all.yml`.
 **Using Ansible >= 2.2** (see the [[Getting Set Up At TACC]] page for the `ansible-env` function):
 
 ```sh-session
+$ ssh g2test@galaxy04.tacc.utexas.edu
+$ docker ps    # make sure nobody is running a docker container (the next step restarts docker)
+$ exit
+```
+
+```sh-session
 $ ssh galaxy04.tacc.utexas.edu
 $ . ./ansible/bin/activate
 $ cd usegalaxy-playbook
 $ git pull
-$ docker ps    # make sure nobody is running a docker container (the next step restarts docker)
 $ ansible-env test update
 $ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
 $ git add -- .

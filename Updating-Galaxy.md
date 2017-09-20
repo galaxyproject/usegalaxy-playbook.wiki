@@ -9,7 +9,8 @@ The branch that Galaxy is running is configured in `stage/group_vars/all.yml`.
 ```sh-session
 $ ssh g2test@galaxy04.tacc.utexas.edu
 $ docker ps    # make sure nobody is running a docker container (the next step restarts docker)
-$ exit
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
+$ logout
 ```
 
 ```sh-session

@@ -17,18 +17,13 @@ Go to https://test-installer.galaxyproject.org/ and install tools as normal.
 
 ## Custodial tasks
 
-Conda can install things with less-than-world-readable permissions, which will cause the Galaxy user to be unable to read them, since the CVMFS client mounts everything as the `cvmfs` user. You can fix this with:
+Conda can install things with less-than-world-readable permissions, which will cause the Galaxy user to be unable to read them, since the CVMFS client mounts everything as the `cvmfs` user. Additionally, it leaves behind tarballs (which Galaxy will complain about) and often fails to make `conda`/`activate`/`deactivate` symlinks in new environments.
+
+Fix this with:
 
 ```sh-session
 ^C (to stop Galaxy)
-$ find /cvmfs/test.galaxyproject.org/deps/_conda/pkgs /cvmfs/test.galaxyproject.org/deps/_conda/envs -perm -u+r -not -perm -o+r -not -type l -print0 | xargs -0 chmod o+r
-$ find /cvmfs/test.galaxyproject.org/deps/_conda/pkgs /cvmfs/test.galaxyproject.org/deps/_conda/envs -perm -u+rx -not -perm -o+rx -not -type l -print0 | xargs -0 chmod o+rx
-```
-
-Next, clean downloaded tarballs with:
-
-```sh-session
-$ /cvmfs/test.galaxyproject.org/deps/_conda/bin/conda clean --tarballs
+$ /cvmfs/test.galaxyproject.org/bin/post_install.sh
 ```
 
 ## Finalize CVMFS transaction

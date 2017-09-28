@@ -2,12 +2,12 @@ Before you begin see [[Getting Set Up At TACC]]
 
 ## Run the installer
 
-Make sure nobody is running a docker container before restarting the service (e.g. with `docker ps`)...
+Make sure nobody is running a docker container before restarting the docker service (e.g. with `docker ps`)...
 
 ```sh-session
 $ ssh g2test@cvmfs0-tacc0.galaxyproject.org
 $ cvmfs_server transaction test.galaxyproject.org
-$ systemctl restart docker.service
+$ ps=$(docker ps -q) && [ "$ps" = '' ] && systemctl restart docker.service
 $ docker run --rm -v /cvmfs:/cvmfs -p 127.0.0.1:8808:8888 galaxy/test_installer
 ```
 

@@ -57,6 +57,7 @@ If a `job_conf.xml` change was *not* made, run:
 
 ```sh-session
 $ ansible-env main snapshot
+$ ansible-env test backup
 ```
 
 If a `job_conf.xml` change *was* made, run:
@@ -65,3 +66,7 @@ If a `job_conf.xml` change *was* made, run:
 $ ansible-env main snapshot --tags=no-restart
 $ ansible-env main config
 ```
+
+```
+
+Inspect mutable config changes that were pulled into the playbook (e.g. `shed_tool_conf.xml`), inspect them with `git diff`, and commit/push them if everything looks good.

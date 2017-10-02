@@ -57,7 +57,7 @@ If a `job_conf.xml` change was *not* made, run:
 
 ```sh-session
 $ ansible-env main snapshot
-$ ansible-env test backup
+$ ansible-env main backup
 ```
 
 If a `job_conf.xml` change *was* made, run:

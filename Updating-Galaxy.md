@@ -33,7 +33,6 @@ $ ssh galaxy04.tacc.utexas.edu
 $ . ./ansible/bin/activate
 $ cd usegalaxy-playbook
 $ git pull
-$ docker ps    # make sure nobody is running a docker container (the next step restarts docker)
 $ ansible-env main update
 $ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
 $ git add -- .

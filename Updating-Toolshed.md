@@ -25,3 +25,5 @@ shed@radegast$ supervisorctl restart toolshed_test_uwsgi
 
 
 ## restart step will fail though `#FIXME`
+
+Until fixed ping @natefoo for reboot.

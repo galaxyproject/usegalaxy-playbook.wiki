@@ -22,4 +22,6 @@ gxsrc@radegast$ exit
 $ ssh shed@radegast
 shed@radegast$ supervisorctl restart toolshed_test_uwsgi
 ```
-restart step will fail though
+
+
+## restart step will fail though `#FIXME`

@@ -5,6 +5,7 @@ $ ssh galaxy04.tacc.utexas.edu
 $ . ./ansible/bin/activate
 $ cd usegalaxy-playbook
 $ git pull
+$ nano env/testtoolshed/group_vars/toolshedservers/vars.yml    # change the commit to which we want to update
 $ ansible-env testtoolshed update
 $ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
 $ git add -- .

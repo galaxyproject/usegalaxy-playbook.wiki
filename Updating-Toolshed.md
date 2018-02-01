@@ -4,6 +4,10 @@ $ . ./ansible/bin/activate
 $ cd usegalaxy-playbook
 $ git pull
 $ ansible-env testtoolshed update
+$ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
+$ git add -- .
+$ git commit -m 'Update TTS'
+$ git push
 
 
 $ ssh gxsrc@radegast

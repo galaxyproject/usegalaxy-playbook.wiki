@@ -1,30 +1,29 @@
+You can run this from anywhere you can run Ansible, it does not need to be done from TACC since it's the Tool Shed. Just ensure you've installed Ansible (< 2.4 at time of writing) and have the ansible-env shell function as described on the [[Getting Set Up At TACC]] page.
+
 # Test ToolShed (TTS)
 
-```
-$ ssh galaxy04.tacc.utexas.edu
-$ . ./ansible/bin/activate
+```console
 $ cd usegalaxy-playbook
 $ git pull
+$ git submodule update 
 $ nano env/testtoolshed/group_vars/toolshedservers/vars.yml    # change the commit to which we want to update
 $ ansible-env testtoolshed update
-$ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
+$ ssh shed@radegast.galaxyproject.org /home/shed/bin/shedctl test graceful
 $ git add -- .
 $ git commit -m 'Update TTS'
 $ git push
 ```
 
-```
-$ ssh gxsrc@radegast
-gxsrc@radegast$ /srv/toolshed/test/venv/bin/pip install --index-url https://wheels.galaxyproject.org/simple/ --extra-index-url https://pypi.python.org/simple/ -r /srv/toolshed/test/server/lib/galaxy/dependencies/pinned-requirements.txt
-gxsrc@radegast$ exit
-```
+# Main ToolShed (MTS)
 
+```console
+$ cd usegalaxy-playbook
+$ git pull
+$ git submodule update 
+$ nano env/toolshed/group_vars/toolshedservers/vars.yml    # change the commit to which we want to update
+$ ansible-env toolshed update
+$ ssh shed@radegast.galaxyproject.org /home/shed/bin/shedctl main graceful
+$ git add -- .
+$ git commit -m 'Update MTS'
+$ git push
 ```
-$ ssh shed@radegast
-shed@radegast$ supervisorctl restart toolshed_test_uwsgi
-```
-
-
-## restart step will fail though `#FIXME`
-
-Until fixed ping @natefoo for reboot.

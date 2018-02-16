@@ -1,10 +1,14 @@
-Before you begin see [[Getting Set Up At TACC]]
+Before you begin see [[Getting Set Up At TACC]]. These procedures currently work with **Ansible 2.3.x** and probably not with any other version.
 
 # Test
 
 The branch that Galaxy is running is configured in `stage/group_vars/all.yml`.
 
-**Using Ansible >= 2.2** (see the [[Getting Set Up At TACC]] page for the `ansible-env` function):
+## Client Build
+
+Because Test runs `dev`, the client always needs to be built. This is done by Ansible. If you need to update the client without updating Galaxy itself, you can do so with `ansible-env test client`
+
+## Update Procedure
 
 ```sh-session
 $ ssh galaxy04.tacc.utexas.edu
@@ -25,6 +29,26 @@ $ git push
 The branch that Galaxy is running is configured in `production/group_vars/all.yml`.
 
 Most of the time, main runs the latest `release_YY.MM`, but if `dev` commits are needed on Main, we will occasionally create a `usegalaxy` branch from `release_YY.MM` and cherry-pick `dev` commits in to it. If the branch is currently `usegalaxy` and not `release_YY.MM`, you should merge Main's current release branch into `usegalaxy` on Github first.
+
+## Client Build
+
+Because Main runs on a release branch, the client does not need to be built **except during periods where Main is running a pre-release branch**. Thus, when first updating from a release to the next pre-release, and when updating from a pre-release to a release, update the value of `galaxy_cvmfs_client_on_update` in `env/main/group_vars/cvmfsstratum0servers.yml` accordingly.
+
+**From release to pre-release**, enable client building on updates:
+
+```yaml
+---
+galaxy_cvmfs_client_on_update: true
+```
+
+**From pre-release to release**, disable client building on updates:
+
+```yaml
+---
+galaxy_cvmfs_client_on_update: false
+```
+
+You can still force a client build at any time with `ansible-env main client`, but if you need to do this, it means someone has probably forgotten to commit the built client in the release branch, so it should be fixed upstream instead.
 
 ## Update Procedure
 

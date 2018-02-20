@@ -2,7 +2,7 @@ Before you begin see [[Getting Set Up At TACC]]. These procedures currently work
 
 # Test
 
-The branch that Galaxy is running is configured in `stage/group_vars/all.yml`.
+The branch that Galaxy is running is configured in `env/test/group_vars/all.yml`.
 
 ## Client Build
 

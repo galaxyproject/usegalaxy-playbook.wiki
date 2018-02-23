@@ -7,7 +7,6 @@ Make sure nobody is running a docker container before restarting the docker serv
 ```sh-session
 $ ssh g2test@cvmfs0-tacc0.galaxyproject.org
 $ cvmfs_server transaction test.galaxyproject.org
-$ ps=$(docker ps -q) && [ "$ps" = '' ] && systemctl restart docker.service
 $ docker run --rm -v /cvmfs:/cvmfs -p 127.0.0.1:8808:8888 galaxy/test_installer
 ```
 

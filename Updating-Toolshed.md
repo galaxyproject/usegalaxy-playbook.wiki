@@ -8,7 +8,7 @@ $ git pull
 $ git submodule update 
 $ nano env/testtoolshed/group_vars/toolshedservers/vars.yml    # change the commit to which we want to update
 $ ansible-env testtoolshed update
-$ ssh shed@radegast.galaxyproject.org /home/shed/bin/shedctl test graceful
+$ ssh shed@radegast.galaxyproject.org /home/shed/bin/shedctl graceful test
 $ git add -- .
 $ git commit -m 'Update TTS'
 $ git push
@@ -22,7 +22,7 @@ $ git pull
 $ git submodule update 
 $ nano env/toolshed/group_vars/toolshedservers/vars.yml    # change the commit to which we want to update
 $ ansible-env toolshed update
-$ ssh shed@radegast.galaxyproject.org /home/shed/bin/shedctl main graceful
+$ ssh shed@radegast.galaxyproject.org /home/shed/bin/shedctl graceful main
 $ git add -- .
 $ git commit -m 'Update MTS'
 $ git push

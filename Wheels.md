@@ -4,5 +4,6 @@
 
 example:
 ```
-scp /srv/nginx/depot.galaxyproject.org/root/starforge/wheels/build\-289/*.whl wheels@wheels.galaxyproject.org:/srv/nginx/wheels.galaxyproject.org/packages
+$ ssh  sites@depot.galaxyproject.org
+$ scp /srv/nginx/depot.galaxyproject.org/root/starforge/wheels/build\-289/*.whl wheels@wheels.galaxyproject.org:/srv/nginx/wheels.galaxyproject.org/packages
 ```

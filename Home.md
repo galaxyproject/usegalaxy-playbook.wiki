@@ -17,3 +17,4 @@ Table of Contents
 - [[Installation on Test]] (for Test tool installs)
 - [[Updating Static Content]] (e.g. the welcome page)
 - [[Updating-Toolshed]]
+- [[Changing-configuration]]

@@ -67,10 +67,12 @@ All virtualization hosts run [SmartOS](http://smartos.org/) unless otherwise not
 
 ### Service Hosts
 
-| host | purpose | virtualization host | aliases |
-| --- | --- | --- | --- |
-| `chouffe` | LDAP<br/>Kerberos KDC<br/>Authoritative DNS<br/>galaxyproject.org email<br/>[Nagios](https://www.nagios.org/) for PSU services<br/>Training Materials | EC2 | [chouffe.galaxyproject.org/nagios](https://chouffe.galaxyproject.org/nagios/)<br/>[training.galaxyproject.org](https://training.galaxyproject.org/) |
-| `delirium` | LDAP<br/>Kerberos KDC<br/>Authoritative DNS<br/>Mailing lists<br/>Docs | EC2 | [wheels.galaxyproject.org](https://wheels.galaxyproject.org/)<br/>[docs.galaxyproject.org](https://docs.galaxyproject.org/) |
-| `athena` | Hub | EC2 | [galaxyproject.org](https://galaxyproject.org/) |
-| `radegast` | Toolshed<br/>Test Toolshed | `smart2` | [toolshed.g2.bx.psu.edu](https://toolshed.g2.bx.psu.edu/)<br/>[testtoolshed.g2.bx.psu.edu](https://testtoolshed.g2.bx.psu.edu/) |
-| `orval` | depot | `orval.p` | [depot.galaxyproject.org](https://depot.galaxyproject.org) |
+| host | login | purpose | virtualization host | aliases |
+| --- | --- | --- | --- | --- |
+| `chouffe` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>Authoritative DNS<br/>galaxyproject.org email<br/>[Nagios](https://www.nagios.org/) for PSU services | EC2 | [chouffe.galaxyproject.org/nagios](https://chouffe.galaxyproject.org/nagios/) |
+| `delirium` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>Authoritative DNS<br/>Mailing lists<br/>Docs | EC2 | [wheels.galaxyproject.org](https://wheels.galaxyproject.org/)<br/>[docs.galaxyproject.org](https://docs.galaxyproject.org/) |
+| `duvel` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>Authoritative DNS<br/>galaxyproject.org email<br/>[Nagios](https://www.nagios.org/) for non-PSU services | smart2 | [duvel.galaxyproject.org/nagios](https://duvel.galaxyproject.org/nagios/) |
+| `athena` | `gxsite` (Hub)<br/>`root` (admin) | Hub | EC2 | [galaxyproject.org](https://galaxyproject.org/) |
+| `radegast` | `shed`<br/>`root` (admin) | Toolshed<br/>Test Toolshed | `smart2` | [toolshed.g2.bx.psu.edu](https://toolshed.g2.bx.psu.edu/)<br/>[testtoolshed.g2.bx.psu.edu](https://testtoolshed.g2.bx.psu.edu/) |
+| `orval` | `sites`<br/>`depot`<br/>`bioarchive`<br/>`singularity`<br/>`root` (admin) | depot | `orval.p` | [depot.galaxyproject.org](https://depot.galaxyproject.org) |
+| `rodenbach` | `root` (admin) | DHCP<br/>TFTP<br/>PSU local network services | metal | |

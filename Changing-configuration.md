@@ -2,12 +2,12 @@
 
 ```console
 $ nano env/test/group_vars/galaxyservers/vars.yml
-$ ansible-playbook test config
+$ ansible-env test config
 ```
 
 ## Main
 
 ```console
 $ nano env/main/group_vars/galaxyservers/vars.yml
-$ ansible-playbook main config
+$ ansible-env main config
 ```

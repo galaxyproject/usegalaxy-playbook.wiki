@@ -11,15 +11,17 @@ Because Test runs `dev`, the client always needs to be built. This is done by An
 ## Update Procedure
 
 ```sh-session
-$ ssh galaxy04.tacc.utexas.edu
-$ . ./ansible/bin/activate
-$ cd usegalaxy-playbook
-$ git pull
-$ ansible-env test update
-$ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
-$ git add -- .
-$ git commit -m 'Update Test'
-$ git push
+user@local$ pass psc/xcgalaxy/ssh/private | ssh-add -
+user@local$ pass tacc/xcgalaxy/ssh/private | ssh-add -
+user@galaxy04$ ssh -A galaxy04.tacc.utexas.edu
+user@galaxy04$ . ./ansible/bin/activate
+user@galaxy04$ cd usegalaxy-playbook
+user@galaxy04$ git pull && git submodule update
+user@galaxy04$ ansible-env test update
+user@galaxy04$ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
+user@galaxy04$ git add -- .
+user@galaxy04$ git commit -m 'Update Test'
+user@galaxy04$ git push
 ```
 
 # Main
@@ -53,13 +55,15 @@ You can still force a client build at any time with `ansible-env main client`, b
 ## Update Procedure
 
 ```sh-session
-$ ssh galaxy04.tacc.utexas.edu
-$ . ./ansible/bin/activate
-$ cd usegalaxy-playbook
-$ git pull
-$ ansible-env main update
-$ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
-$ git add -- .
-$ git commit -m 'Update Main'
-$ git push
+user@local$ pass psc/xcgalaxy/ssh/private | ssh-add -
+user@local$ pass tacc/xcgalaxy/ssh/private | ssh-add -
+user@galaxy04$ ssh -A galaxy04.tacc.utexas.edu
+user@galaxy04$ . ./ansible/bin/activate
+user@galaxy04$ cd usegalaxy-playbook
+user@galaxy04$ git pull && git submodule update
+user@galaxy04$ ansible-env main update
+user@galaxy04$ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
+user@galaxy04$ git add -- .
+user@galaxy04$ git commit -m 'Update Main'
+user@galaxy04$ git push
 ```

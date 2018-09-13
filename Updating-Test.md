@@ -1,6 +1,8 @@
-Before you begin see [[Getting Set Up At TACC]]. These procedures currently work with **Ansible 2.3.x** and probably not with any other version.
+## Before you begin
 
-# Test
+See [[Getting Set Up At TACC]]. These procedures currently work with **Ansible 2.3.x** and probably not with any other version.
+
+# Branch
 
 The branch that Galaxy is running is configured in `env/test/group_vars/all.yml`.
 

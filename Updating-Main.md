@@ -1,5 +1,9 @@
 # Main
 
+##Before you begin 
+
+See [[Getting Set Up At TACC]]. These procedures currently work with **Ansible 2.3.x** and probably not with any other version.
+
 ## On Branches
 
 The branch that Galaxy is running is configured in `env/main/group_vars/all.yml`. Sometimes this config is set to a specific revision and branch setting is commented out, in those cases you will experience playbook fail if you do not change the revision.

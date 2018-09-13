@@ -12,7 +12,8 @@ Table of Contents
 -----------------
 
 - [[Getting Set Up At TACC]]
-- [[Updating Galaxy]]
+- [[Updating Galaxy Main]]
+- [[Updating Galaxy Test]]
 - [[Installation on Main]] (for Main tool installs)
 - [[Installation on Test]] (for Test tool installs)
 - [[Updating Static Content]] (e.g. the welcome page)

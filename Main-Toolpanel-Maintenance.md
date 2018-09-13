@@ -1,0 +1,20 @@
+Before you begin see [[Getting Set Up At TACC]]
+
+## Change tool's section
+
+```
+$ ssh g2main@cvmfs0-tacc0.galaxyproject.org
+$ cvmfs_server transaction main.galaxyproject.org
+$ nano /cvmfs/main.galaxyproject.org/config/shed_tool_conf.xml
+$ cvmfs_server tag main.galaxyproject.org
+$ cvmfs_server publish -a galaxy_16.04.04863c8.1 -m 'moved tool_1 to a different section' main.galaxyproject.org
+$ logout
+```
+
+## Order tools and sections
+
+```
+$ ssh g2main@galaxy04.tacc.utexas.edu
+$ nano /galaxy-repl/main/config/integrated_tool_panel.xml
+```
+Restart Galaxy.

@@ -22,4 +22,8 @@ $ ansible-env main snapshot
 $ ssh g2main@galaxy04.tacc.utexas.edu
 $ nano /galaxy-repl/main/config/integrated_tool_panel.xml
 ```
-Restart Galaxy.
+
+```
+$ ssh -A galaxy04.tacc.utexas.edu
+$ ansible-env main snapshot
+```

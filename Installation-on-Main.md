@@ -66,6 +66,8 @@ $ ansible-env main snapshot --tags=no-restart
 $ ansible-env main config
 ```
 
+## Push backups to playbook
+
 Inspect the mutable configs and push if everything looks good.
 ```
 $ ansible-env main update

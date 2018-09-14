@@ -14,6 +14,7 @@ $ logout
 ```
 $ ssh -A galaxy04.tacc.utexas.edu
 $ ansible-env main snapshot
+$ ansible-env main backup
 ```
 
 ## Order tools and sections
@@ -26,4 +27,5 @@ $ nano /galaxy-repl/main/config/integrated_tool_panel.xml
 ```
 $ ssh -A galaxy04.tacc.utexas.edu
 $ ansible-env main snapshot
+$ ansible-env main backup
 ```

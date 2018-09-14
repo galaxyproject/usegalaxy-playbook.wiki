@@ -11,6 +11,11 @@ $ cvmfs_server publish -a galaxy_16.04.04863c8.1 -m 'moved tool_1 to a different
 $ logout
 ```
 
+```
+$ ssh -A galaxy04.tacc.utexas.edu
+$ ansible-env main snapshot
+```
+
 ## Order tools and sections
 
 ```

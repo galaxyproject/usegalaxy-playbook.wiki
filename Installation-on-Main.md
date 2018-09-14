@@ -66,4 +66,11 @@ $ ansible-env main snapshot --tags=no-restart
 $ ansible-env main config
 ```
 
-Inspect mutable config changes that were pulled into the playbook (e.g. `shed_tool_conf.xml`), inspect them with `git diff`, and commit/push them if everything looks good.
+Inspect the mutable configs and push if everything looks good.
+```
+$ ansible-env main update
+$ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
+$ git add -- .
+$ git commit -m 'Update Main mutable configs'
+$ git push
+```

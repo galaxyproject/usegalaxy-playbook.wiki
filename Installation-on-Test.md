@@ -70,7 +70,6 @@ $ ansible-env test config
 
 Inspect the mutable configs and push if everything looks good.
 ```
-$ ansible-env test update
 $ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
 $ git add -- .
 $ git commit -m 'Update Test mutable configs'

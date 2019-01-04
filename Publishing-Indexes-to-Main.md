@@ -23,7 +23,7 @@ Go to https://test-datamanager.galaxyproject.org/ and use the installed DMs to c
 
 ```console
 $ ssh g2test@cvmfs0-psu0.galaxyproject.org
-$ cvmfs_server transaction test.galaxyproject.org
+$ cvmfs_server transaction data.galaxyproject.org
 $ /cvmfs/data.galaxyproject.org/managed/bin/managed.py <index>   # where <index> is a key in `locmap`
 $ cvmfs_server publish -a <some_tag> -m <some_message> data.galaxyproject.org
 ```

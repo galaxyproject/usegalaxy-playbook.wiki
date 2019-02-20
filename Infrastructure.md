@@ -32,7 +32,7 @@ The admin login (for those with access) for all hosts in this section is `root`.
 
 ### CVMFS Hosts
 
-These hosts live under the `.galaxyproject.org` domain
+These hosts live under the `.galaxyproject.org` domain. CVMFS contents are also reachable via http://datacache.galaxyproject.org/.
 
 | host | login | purpose | virtualization host | aliases |
 | --- | --- | --- | --- | --- |

@@ -21,6 +21,7 @@ user@galaxy04$ ssh -A galaxy04.tacc.utexas.edu
 user@galaxy04$ . ./ansible/bin/activate
 user@galaxy04$ cd usegalaxy-playbook
 user@galaxy04$ git pull && git submodule update
+user@galaxy04$ ansible-galaxy -p roles install -r requirements.yml   # use --force if role versions have changed
 user@galaxy04$ ansible-env test update --limit='!pulsargalaxyservers' && ansible-env test update --limit=pulsargalaxyservers && ansible-env test static
 user@galaxy04$ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
 user@galaxy04$ git add -- .

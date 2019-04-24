@@ -14,9 +14,7 @@ Host *.tacc.utexas.edu
 
 Now `ssh galaxy04.tacc.utexas.edu`.
 
-Install Ansible:
-
-**Ansible >= 2.3 and <2.4 is required.**
+Install Ansible, see [requirements](AAA-REQUIREMENTS)
 
 Create virtualenvs like so:
 

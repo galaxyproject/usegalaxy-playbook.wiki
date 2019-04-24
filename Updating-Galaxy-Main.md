@@ -1,6 +1,6 @@
 ## Before you begin 
 
-See [[Getting Set Up At TACC]]. These procedures currently work with **Ansible 2.4.x** and probably not with any other version.
+See [[Getting Set Up At TACC]]. Make sure you use the correct [requirements](AAA-REQUIREMENTS).
 
 ## On Branches
 

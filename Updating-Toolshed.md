@@ -1,4 +1,4 @@
-You can run this from anywhere you can run Ansible, it does not need to be done from TACC since it's the Tool Shed. Just ensure you've installed Ansible (< 2.4 at time of writing) and have the ansible-env shell function as described on the [[Getting Set Up At TACC]] page.
+You can run this from anywhere you can run Ansible, it does not need to be done from TACC since it's the Tool Shed. Just ensure you meet the[requirements](AAA-REQUIREMENTS). and have the ansible-env shell function as described on the [[Getting Set Up At TACC]] page.
 
 # Test ToolShed (TTS)
 

@@ -1,1 +1,1 @@
-Use `ansible<2.8`
+Use `ansible==2.7`

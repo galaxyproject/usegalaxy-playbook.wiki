@@ -21,6 +21,7 @@ $ git push
 $ cd usegalaxy-playbook
 $ git pull
 $ git submodule update 
+$ ansible-galaxy -p roles install -r requirements.yml
 $ nano env/toolshed/group_vars/toolshedservers/vars.yml    # change the commit to which we want to update
 $ ansible-env toolshed update
 $ ssh shed@radegast.galaxyproject.org /home/shed/bin/shedctl graceful main

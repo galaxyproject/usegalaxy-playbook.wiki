@@ -6,6 +6,7 @@ You can run this from anywhere you can run Ansible, it does not need to be done 
 $ cd usegalaxy-playbook
 $ git pull
 $ git submodule update 
+$ ansible-galaxy -p roles install -r requirements.yml
 $ nano env/testtoolshed/group_vars/toolshedservers/vars.yml    # change the commit to which we want to update
 $ ansible-env testtoolshed update
 $ ssh shed@radegast.galaxyproject.org /home/shed/bin/shedctl graceful test

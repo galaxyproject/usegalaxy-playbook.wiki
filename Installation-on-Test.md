@@ -21,7 +21,7 @@
 
 Members of the @galaxyproject/tool-installers group can merge tool installation/update PRs.
 
-1. Review PRs to [usegalaxy-tools](https://github.com/galaxyproject/usegalaxy-tools) and verify that tool(s) to install are acceptable to install
+1. Review PRs to [usegalaxy-tools](https://github.com/galaxyproject/usegalaxy-tools) and verify that tool(s) to install are acceptable
 1. Wait for the test installation (via Travis) to complete
 1. Review the test installation output to ensure the tool appears to have installed correctly
 1. If any tools to install or update use `$GALAXY_SLOTS`:

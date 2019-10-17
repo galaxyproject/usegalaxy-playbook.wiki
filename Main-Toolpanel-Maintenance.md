@@ -31,9 +31,9 @@ $ nano /galaxy-repl/main/config/integrated_tool_panel.xml
 
 ```
 $ ssh -A galaxy04.tacc.utexas.edu
-$ ansible-env main snapshot
-$ ansible-env main backup
-user@galaxy04$ ansible-env main update
+user@galaxy04$ ansible-env main snapshot
+user@galaxy04$ ansible-env main backup
+#??? user@galaxy04$ ansible-env main update 
 user@galaxy04$ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
 user@galaxy04$ git add -- .
 user@galaxy04$ git commit -m 'Update Main integrated_tool_panel'

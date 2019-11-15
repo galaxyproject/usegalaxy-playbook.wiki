@@ -1,38 +1,45 @@
-# PR-based Installation
-
-## Instructions for tool installation or update requestors:
+# Instructions for requestors:
 
 *Anyone* can request tool installations or updates on [usegalaxy.org](https://usegalaxy.org/).
 
 1. Fork and clone [usegalaxy-tools](https://github.com/galaxyproject/usegalaxy-tools)
 1. Create/activate a virtualenv and `pip install -r requirements.txt`
-1. **New tools:**
-    1. Fetch desired section **ID** (not name/label) from [Main's integrated_tool_panel.xml](https://github.com/galaxyproject/usegalaxy-playbook/blob/master/env/main/files/galaxy/var/integrated_tool_panel.xml)
-    1. Create `usegalaxy.org/<repo>.yaml` setting `tool_panel_section_id` from section ID obtained in previous step
+1. You are either installing a new repo or updating existing repo
+    1. **NEW REPO** - Decide on section
+        1. If there is already a yml file for the required section ([example](https://github.com/galaxyproject/usegalaxy-tools/blob/master/usegalaxy.org/bed.yml)) add the entry for the new tool to it [example](https://github.com/galaxyproject/usegalaxy-tools/pull/86/files#diff-7de70f8620e8ba71104b398d57087611R25-R26)
+        1. If this a section without a yml file create a new one like this:
+            1. Fetch desired section **ID** (not name/label) from [Main's integrated_tool_panel.xml](https://github.com/galaxyproject/usegalaxy-playbook/blob/master/env/main/files/galaxy/var/integrated_tool_panel.xml)
+            1. Create `usegalaxy.org/<repo>.yaml` setting `tool_panel_section_id` from section ID obtained in previous step
+    1. **UPDATE REPO**
+        1. Find the yml and yml.lock files with the repository entries. Add the changeset of repo's *installable revision* to the yml.lock file [example](https://github.com/galaxyproject/usegalaxy-tools/pull/80/files#diff-2e7bd27ec27fa6be24b5689cebc77defR62-R64)
+        1. Alternatively run `$ make TOOLSET=usegalaxy.org fix` and then `$ git add <file>` only the updates that you care about.
 1. Run `make TOOLSET=usegalaxy.org lint`
-1. Run `make TOOLSET=usegalaxy.org fix`
 1. Commit `usegalaxy.org/<repo>.yaml{.lock}`
 1. Create a PR against the `master` branch of [usegalaxy-tools](https://github.com/galaxyproject/usegalaxy-tools)
-    - Use PR labels as appopriate
+    - Use PR labels as appropriate
     - To aid PR mergers, you can include information on tools in the repo's use of `$GALAXY_SLOTS`, or even PR any needed update(s) to [Main's job_conf.xml](https://github.com/galaxyproject/usegalaxy-playbook/blob/master/env/main/templates/galaxy/config/job_conf.xml.j2) as explained in the "[Determine tool requirements](#determine-tool-requirements)" section once the test installation (via Travis) succeeds (see details below)
 1. Once the PR is merged and the tool appears on [usegalaxy.org](https://usegalaxy.org/), test to ensure the tool works
 
-## Tool installation or update PR mergers
 
-Members of the @galaxyproject/tool-installers group can merge tool installation/update PRs.
+# Instructions for tool installers
+
+Members of the @galaxyproject/tool-installers group can deploy and merge tool installation/update PRs.
 
 1. Review PRs to [usegalaxy-tools](https://github.com/galaxyproject/usegalaxy-tools) and verify that tool(s) to install are acceptable
-1. Wait for the test installation (via Travis) to complete
+1. Wait for the test installation (via Jenkins) to complete
 1. Review the test installation output to ensure the tool appears to have installed correctly
+    1. You can re-trigger the installation test by commenting on PR with `@galaxybot test this`
 1. If any tools to install or update use `$GALAXY_SLOTS`:
     1. Check that the tool is assigned to the multi partition in [Main's job_conf.xml](https://github.com/galaxyproject/usegalaxy-playbook/blob/master/env/main/templates/galaxy/config/job_conf.xml.j2)
     1. If any updates are needed, commit them to [Main's job_conf.xml](https://github.com/galaxyproject/usegalaxy-playbook/blob/master/env/main/templates/galaxy/config/job_conf.xml.j2) as explained in the "[Determine tool requirements](#determine-tool-requirements)" section and run `ansible-env main config` as described below (if you have access to do so) or PR the update(s) and request that someone with access merge and run the config playbook (if you do not have access)
-1. Merge the PR
-1. Watch the post-merge build of [the master branch in Travis](https://travis-ci.org/galaxyproject/usegalaxy-tools/branches) to ensure that the installation completes successfully
+1. Trigger the deployment commenting on PR using phrase `@galaxybot deploy this`
+1. Check the deployment on Jenkins to ensure that the installation completes successfully
 1. Ensure the tool is installed (CVMFS Stratum 1 snapshots occur at :00, :15, :30, and :45; larger installs can take a while to transfer)
 1. Test to ensure the tool works and (using metrics) is assigned the correct number of slots
+1. Merge the PR
 
-# Manual Installation
+
+# DEPRECATED Manual Installation
 
 **You should not use this method except as a last resort.**
 

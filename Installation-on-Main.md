@@ -7,11 +7,12 @@
 1. You are either installing a new repo or updating existing repo
     1. **NEW REPO**
         - If there is already a yml file for the required section ([example](https://github.com/galaxyproject/usegalaxy-tools/blob/master/usegalaxy.org/bed.yml)) add the entry for the new tool to it [example](https://github.com/galaxyproject/usegalaxy-tools/pull/86/files#diff-7de70f8620e8ba71104b398d57087611R25-R26)
-        - If this a section without a yml file create a new one like this:
-            1. Fetch desired section **ID** (not name/label) from [Main's integrated_tool_panel.xml](https://github.com/galaxyproject/usegalaxy-playbook/blob/master/env/main/files/galaxy/var/integrated_tool_panel.xml)
-            1. Create `usegalaxy.org/<repo>.yaml` setting `tool_panel_section_id` from section ID obtained in previous step
+        - If this is a new a section without an existing yml file create a new one like this:
+            1. Determine the desired section label
+            1. Normalize the section label to an ID/filename with [this process](https://github.com/galaxyproject/usegalaxy-tools/issues/9#issuecomment-500847395)
+            1. Create `usegalaxy.org/<section_id>.yml` setting `tool_panel_section_label` from the section label obtained in previous step (see existing yml files for exact syntax)
     1. **UPDATE REPO**
-        - Find the yml and yml.lock files with the repository entries. Add the changeset of repo's *installable revision* to the yml.lock file [example](https://github.com/galaxyproject/usegalaxy-tools/pull/80/files#diff-2e7bd27ec27fa6be24b5689cebc77defR62-R64)
+        - Find the yml and yml.lock files with the repository entries. Add the changeset hash of repo's desired *installable revision* to the yml.lock file [example](https://github.com/galaxyproject/usegalaxy-tools/pull/80/files#diff-2e7bd27ec27fa6be24b5689cebc77defR62-R64)
         - Alternatively run `$ make TOOLSET=usegalaxy.org fix` and then `$ git add <file>` only the updates that you care about.
 1. Run `make TOOLSET=usegalaxy.org lint`
 1. Commit `usegalaxy.org/<repo>.yaml{.lock}`

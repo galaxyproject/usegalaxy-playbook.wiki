@@ -11,8 +11,8 @@
             1. Fetch desired section **ID** (not name/label) from [Main's integrated_tool_panel.xml](https://github.com/galaxyproject/usegalaxy-playbook/blob/master/env/main/files/galaxy/var/integrated_tool_panel.xml)
             1. Create `usegalaxy.org/<repo>.yaml` setting `tool_panel_section_id` from section ID obtained in previous step
     1. **UPDATE REPO**
-        1. Find the yml and yml.lock files with the repository entries. Add the changeset of repo's *installable revision* to the yml.lock file [example](https://github.com/galaxyproject/usegalaxy-tools/pull/80/files#diff-2e7bd27ec27fa6be24b5689cebc77defR62-R64)
-        1. Alternatively run `$ make TOOLSET=usegalaxy.org fix` and then `$ git add <file>` only the updates that you care about.
+        - Find the yml and yml.lock files with the repository entries. Add the changeset of repo's *installable revision* to the yml.lock file [example](https://github.com/galaxyproject/usegalaxy-tools/pull/80/files#diff-2e7bd27ec27fa6be24b5689cebc77defR62-R64)
+        - Alternatively run `$ make TOOLSET=usegalaxy.org fix` and then `$ git add <file>` only the updates that you care about.
 1. Run `make TOOLSET=usegalaxy.org lint`
 1. Commit `usegalaxy.org/<repo>.yaml{.lock}`
 1. Create a PR against the `master` branch of [usegalaxy-tools](https://github.com/galaxyproject/usegalaxy-tools)

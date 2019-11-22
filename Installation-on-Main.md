@@ -1,6 +1,7 @@
 # Instructions for requestors:
 
-*Anyone* can request tool installations or updates on [usegalaxy.org](https://usegalaxy.org/).
+*Anyone* can request tool installations or updates on [usegalaxy.org](https://usegalaxy.org/) or [test.galaxyproject.org](https://test.galaxyproject.org).
+In the commands below fill the `{server_name}` as appropriate (usegalaxy.org, test.galaxyproject.org)
 
 1. Fork and clone [usegalaxy-tools](https://github.com/galaxyproject/usegalaxy-tools)
 1. Create/activate a virtualenv and `pip install -r requirements.txt`
@@ -10,12 +11,12 @@
         - If this is a new a section without an existing yml file create a new one like this:
             1. Determine the desired section label
             1. Normalize the section label to an ID/filename with [this process](https://github.com/galaxyproject/usegalaxy-tools/issues/9#issuecomment-500847395)
-            1. Create `usegalaxy.org/<section_id>.yml` setting `tool_panel_section_label` from the section label obtained in previous step (see existing yml files for exact syntax)
+            1. Create `{server_name}/<section_id>.yml` setting `tool_panel_section_label` from the section label obtained in previous step (see existing yml files for exact syntax)
     1. **UPDATE REPO**
         - Find the yml and yml.lock files with the repository entries. Add the changeset hash of repo's desired *installable revision* to the yml.lock file [example](https://github.com/galaxyproject/usegalaxy-tools/pull/80/files#diff-2e7bd27ec27fa6be24b5689cebc77defR62-R64)
-        - Alternatively run `$ make TOOLSET=usegalaxy.org fix` and then `$ git add <file>` only the updates that you care about.
-1. Run `make TOOLSET=usegalaxy.org lint`
-1. Commit `usegalaxy.org/<repo>.yaml{.lock}`
+        - Alternatively run `$ make TOOLSET={server_name} fix` and then `$ git add <file>` only the updates that you care about.
+1. Run `make TOOLSET={server_name} lint`
+1. Commit `{server_name}/<repo>.yaml{.lock}`
 1. Create a PR against the `master` branch of [usegalaxy-tools](https://github.com/galaxyproject/usegalaxy-tools)
     - Use PR labels as appropriate
     - To aid PR mergers, you can include information on tools in the repo's use of `$GALAXY_SLOTS`, or even PR any needed update(s) to [Main's job_conf.xml](https://github.com/galaxyproject/usegalaxy-playbook/blob/master/env/main/templates/galaxy/config/job_conf.xml.j2) as explained in the "[Determine tool requirements](#determine-tool-requirements)" section once the test installation (via Travis) succeeds (see details below)

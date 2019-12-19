@@ -4,7 +4,7 @@ See [[Getting Set Up At TACC]]. Make sure you meet the [requirements](AAA-REQUIR
 
 ## Branch
 
-The branch that Galaxy is running is configured in `env/test/group_vars/all.yml`.
+The branch that Galaxy is running is configured in `env/test/group_vars/all/all.yml`.
 
 ## Client Build
 

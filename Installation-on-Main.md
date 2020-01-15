@@ -6,14 +6,16 @@ In the commands below fill the `{server_name}` as appropriate (usegalaxy.org, te
 1. Fork and clone [usegalaxy-tools](https://github.com/galaxyproject/usegalaxy-tools)
 1. Create/activate a virtualenv and `pip install -r requirements.txt`
 1. You are either installing a new repo or updating existing repo
-    1. **NEW REPO**
-        - If there is already a yml file for the required section ([example](https://github.com/galaxyproject/usegalaxy-tools/blob/master/usegalaxy.org/bed.yml)) add the entry for the new tool to it [example](https://github.com/galaxyproject/usegalaxy-tools/pull/86/files#diff-7de70f8620e8ba71104b398d57087611R25-R26)
-        - If this is a new a section without an existing yml file create a new one like this:
+    - **NEW REPO**
+        1. If this is a new a section without an existing yml file create a new one like this:
             1. Determine the desired section label
             1. Normalize the section label to an ID/filename with [this process](https://github.com/galaxyproject/usegalaxy-tools/issues/9#issuecomment-500847395)
             1. Create `{server_name}/<section_id>.yml` setting `tool_panel_section_label` from the section label obtained in previous step (see existing yml files for exact syntax)
-    1. **UPDATE REPO**
-        - Find the yml and yml.lock files with the repository entries. Add the changeset hash of repo's desired *installable revision* to the yml.lock file [example](https://github.com/galaxyproject/usegalaxy-tools/pull/80/files#diff-2e7bd27ec27fa6be24b5689cebc77defR62-R64)
+            1. Continue with the steps below
+        1. Add the entry for the new tool to the section yml [example](https://github.com/galaxyproject/usegalaxy-tools/pull/86/files#diff-7de70f8620e8ba71104b398d57087611R25-R26)
+        1. Run `$ make TOOLSET={server_name} fix` and then `$ git add <file>` only the updates that you care about.
+    - **UPDATE REPO**
+        1. Find the yml and yml.lock files with the repository entries. Add the changeset hash of repo's desired *installable revision* to the yml.lock file [example](https://github.com/galaxyproject/usegalaxy-tools/pull/80/files#diff-2e7bd27ec27fa6be24b5689cebc77defR62-R64)
         - Alternatively run `$ make TOOLSET={server_name} fix` and then `$ git add <file>` only the updates that you care about.
 1. Run `make TOOLSET={server_name} lint`
 1. Commit `{server_name}/<repo>.yaml{.lock}`

@@ -7,7 +7,7 @@ Resources are generally divided in to two domains, **usegalaxy.org resources** f
 
 ## usegalaxy.org resources
 
-The following hosts run services for [usegalaxy.org](https://usegalaxy.org).
+The following hosts run services for [usegalaxy.org](https://usegalaxy.org) and [test.galaxyproject.org](https://test.galaxyproject.org).
 
 ### TACC Hosts
 
@@ -17,12 +17,12 @@ The admin login (for those with access) for all hosts in this section is `root`.
 
 | host | login | purpose | aliases |
 | --- | --- | --- | --- |
-| `galaxy04` | `g2test` (update test)<br/>`g2main` (update main) | [CVMFS release manager (stratum 0)](http://cvmfs.readthedocs.io/en/stable/cpt-repo.html) server for the `test.galaxyproject.org` and `main.galaxyproject.org` CVMFS repos | [cvmfs0-tacc0.galaxyproject.org](https://cvmfs0-tacc0.galaxyproject.org/)<br/>[test-installer.galaxyproject.org](https://test-installer.galaxyproject.org/)<br/>[main-installer.galaxyproject.org](https://main-installer.galaxyproject.org/) |
-| `galaxy06` | | Grafana and Sentry servers for Test/Main/Sheds | [stats.galaxyproject.org](https://stats.galaxyproject.org/)<br/>[sentry.galaxyproject.org](https://sentry.galaxyproject.org/) |
-| `galaxy07` | `g2test` | Galaxy Test web, jobs, and database server, data manager server | [test.galaxyproject.org](https://test.galaxyproject.org/)<br/>[test-datamanager.galaxyproject.org](https://test-datamanager.galaxyproject.org/) |
+| `galaxy04` | `g2main` (update main) | [CVMFS release manager (stratum 0)](http://cvmfs.readthedocs.io/en/stable/cpt-repo.html) server for the `main.galaxyproject.org` CVMFS repo | [cvmfs0-tacc0.galaxyproject.org](https://cvmfs0-tacc0.galaxyproject.org/)<br/>[main-installer.galaxyproject.org](https://main-installer.galaxyproject.org/) |
+| `galaxy06` | | Sentry server for Test/Main/Sheds | [sentry.galaxyproject.org](https://sentry.galaxyproject.org/) |
+| `galaxy07` | `g2test`<br/>`gxsrc` | Galaxy Test web, jobs, and database server, data manager server | [test.galaxyproject.org](https://test.galaxyproject.org/)<br/>[test-datamanager.galaxyproject.org](https://test-datamanager.galaxyproject.org/) |
 | `galaxy08` | | RabbitMQ and Slurm controller | |
-| `galaxy-web-03`<br/>`galaxy-web-04` | `g2main` | Galaxy Main job handlers, also handle Pulsar staging for XSEDE resources with uWSGI and the nginx upload module | [galaxy-web-03.galaxyproject.org](https://galaxy-web-03.galaxyproject.org)<br/>[galaxy-web-04.galaxyproject.org](https://galaxy-web-04.galaxyproject.org) |
-| `galaxy-web-05`<br/>`galaxy-web-06` | `g2main` | Galaxy Main web and FTP servers | [usegalaxy.org](https://usegalaxy.org) ([DNS round robin](https://en.wikipedia.org/wiki/Round-robin_DNS) to both VMs)<br/>[galaxy-web-05.galaxyproject.org](https://galaxy-web-05.galaxyproject.org)<br/>[galaxy-web-06.galaxyproject.org](https://galaxy-web-06.galaxyproject.org) |
+| `galaxy-web-03`<br/>`galaxy-web-04` | `g2main`<br/>`gxsrc` | Galaxy Main job handlers, also handle Pulsar staging for XSEDE resources with uWSGI and the nginx upload module | [galaxy-web-03.galaxyproject.org](https://galaxy-web-03.galaxyproject.org)<br/>[galaxy-web-04.galaxyproject.org](https://galaxy-web-04.galaxyproject.org) |
+| `galaxy-web-05`<br/>`galaxy-web-06` | `g2main`<br/>`gxsrc` | Galaxy Main web and FTP servers | [usegalaxy.org](https://usegalaxy.org) ([DNS round robin](https://en.wikipedia.org/wiki/Round-robin_DNS) to both VMs)<br/>[galaxy-web-05.galaxyproject.org](https://galaxy-web-05.galaxyproject.org)<br/>[galaxy-web-06.galaxyproject.org](https://galaxy-web-06.galaxyproject.org) |
 | `galaxy-db-02` | `g2main` | Galaxy Main database server | |
 | `roundup49`-`roundup64` | `g2test`<br/>`g2main` | Galaxy cluster nodes | |
 
@@ -36,9 +36,10 @@ These hosts live under the `.galaxyproject.org` domain. CVMFS contents are also 
 
 | host | login | purpose | virtualization host | aliases |
 | --- | --- | --- | --- | --- |
-| `cvmfs0-tacc0` | `g2test` (update test)<br/>`g2main` (update main)<br/>`root` (admin) | [CVMFS release manager (stratum 0)](http://cvmfs.readthedocs.io/en/stable/cpt-repo.html) server for the `test.galaxyproject.org` and `main.galaxyproject.org` CVMFS repos | TACC VMware cluster | alias of [galaxy04](#usegalaxyorg-resources) |
+| `cvmfs0-tacc0` | `g2main` (update main)<br/>`root` (admin) | [CVMFS release manager (stratum 0)](http://cvmfs.readthedocs.io/en/stable/cpt-repo.html) server for the `main.galaxyproject.org` CVMFS repo | TACC VMware cluster | [main-installer.galaxyproject.org](https://main-installer.galaxyproject.org/)<br/>alias of [galaxy04](#usegalaxyorg-resources) |
 | `cvmfs0-psu0` | `g2test` (update data)<br/>`root` (admin) | [CVMFS release manager (stratum 0)](http://cvmfs.readthedocs.io/en/stable/cpt-repo.html) server for the `data.galaxyproject.org` CVMFS repo | [westvleteren](#galaxyprojectorg-resources) | |
-| `cvmfs1-psu0` | `g2test` (snapshot test/data)<br/>`g2main` (snapshot main)<br/>`root` (admin) | [CVMFS replica server (stratum 1)](http://cvmfs.readthedocs.io/en/stable/cpt-replica.html) server for all `*.galaxyproject.org` CVMFS repos | [westvleteren](#galaxyprojectorg-resources) | |
+| `cvmfs0-psu1` | `g2test` (update test) | [CVMFS release manager (stratum 0)](http://cvmfs.readthedocs.io/en/stable/cpt-repo.html) server for the `test.galaxyproject.org` CVMFS repo | [smart3](#galaxyprojectorg-resources) | [test-installer.galaxyproject.org](https://test-installer.galaxyproject.org/) |
+| `cvmfs1-psu0` | `g2test` (snapshot test/data)<br/>`g2main` (snapshot main)<br/>`root` (admin) | [CVMFS replica server (stratum 1)](http://cvmfs.readthedocs.io/en/stable/cpt-replica.html) server for all `*.galaxyproject.org` CVMFS repos | [thumper](#galaxyprojectorg-resources) | |
 | `cvmfs1-tacc0` | `g2test` (snapshot test/data)<br/>`g2main` (snapshot main)<br/>`centos` (admin) | [CVMFS replica server (stratum 1)](http://cvmfs.readthedocs.io/en/stable/cpt-replica.html) server for all `*.galaxyproject.org` CVMFS repos | [Jetstream](https://jetstream-cloud.org/) @ TACC | |
 | `cvmfs1-iu0` | `g2test` (snapshot test/data)<br/>`g2main` (snapshot main)<br/>`centos` (admin) | [CVMFS replica server (stratum 1)](http://cvmfs.readthedocs.io/en/stable/cpt-replica.html) server for all `*.galaxyproject.org` CVMFS repos | [Jetstream](https://jetstream-cloud.org/) @ IU | |
 
@@ -48,10 +49,13 @@ These hosts live under the `.galaxyproject.org` domain. CVMFS contents are also 
 | --- | --- | --- | --- |
 | `jetstream-iu0.galaxyproject.org` | `centos` | Pulsar<br/>Slurm controller<br/>Docker Swarm manager | [Jetstream](https://jetstream-cloud.org/) @ IU |
 | `jetstream-tacc0.galaxyproject.org` | `centos` | Pulsar<br/>Slurm controller<br/>Docker Swarm manager | [Jetstream](https://jetstream-cloud.org/) @ TACC |
-| `login5.stampede.tacc.utexas.edu` | `xcgalaxy` | Pulsar<br/>Test/Main megablast/lastz and manual submissions | [TACC Stampede](https://www.tacc.utexas.edu/systems/stampede) |
+| `jeltz.galaxyproject.org` | `root` | Docker Swarm manager | Guest of [smart1](#virtualization-hosts) |
+| `login2.stampede2.tacc.utexas.edu` | `xcgalaxy` | Pulsar<br/>Test/Main megablast/lastz and manual submissions | [TACC Stampede2](https://www.tacc.utexas.edu/systems/stampede2), login from `galaxy04` only |
 | `br005.bridges.psc.edu` | `xcgalaxy` | Pulsar<br/>Large memory tools (Trinity, Unicycler, etc.) | [PSC Bridges](https://www.psc.edu/bridges) |
 
 ## galaxyproject.org resources
+
+These hosts live under the `.galaxyproject.org` domain.
 
 ### Virtualization hosts
 
@@ -59,20 +63,33 @@ All virtualization hosts run [SmartOS](http://smartos.org/) unless otherwise not
 
 | host | guests | notes |
 | --- | --- | --- |
-| `smart1` | `nat1` | |
-| `smart2` | `status`<br/>`duvel`<br/>`radegast` | Hosts [status.galaxyproject.org](https://status.galaxyproject.org/), Toolsheds |
-| `smart3` | new `duvel`<br/>`swarm0`<br/>`swarm1` | Docker Swarm testing |
-| `westvleteren.p` | `cvmfs0-psu0`<br/>`cvmfs0-psu1`<br/>`westvleteren` | Backups<br/>CVMFS data<br/>Production Docker Swarm manager |
+| `smart1` | `nat1`<br/>`jeltz` | Hosts NAT for Jenkins workers `n0`-`n14`, datacache server |
+| `smart2` | `radegast` | Hosts Main Toolshed |
+| `smart3` | `duvel`<br/>`stats`<br/>`cvmfs0-psu1` | Hosts InfluxDB/Grafana, Galaxy Test CVMFS repo |
+| `thumper.p` | `cvmfs1-psu0`<br/> | Hosts CVMFS stratum 1 |
+| `westvleteren.p` | `cvmfs0-psu0`<br/>`westvleteren` | Backups<br/>CVMFS data repo |
 | `orval.p` | `orval` | [depot.galaxyproject.org](https://depot.galaxyproject.org) |
 
 ### Service Hosts
 
-| host | login | purpose | virtualization host | aliases |
+| host | login | purpose | virtualization host | notes |
 | --- | --- | --- | --- | --- |
-| `chouffe` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>Authoritative DNS<br/>galaxyproject.org email<br/>[Nagios](https://www.nagios.org/) for PSU services | EC2 | [chouffe.galaxyproject.org/nagios](https://chouffe.galaxyproject.org/nagios/) |
-| `delirium` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>Authoritative DNS<br/>Mailing lists<br/>Docs | EC2 | [wheels.galaxyproject.org](https://wheels.galaxyproject.org/)<br/>[docs.galaxyproject.org](https://docs.galaxyproject.org/) |
-| `duvel` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>Authoritative DNS<br/>galaxyproject.org email<br/>[Nagios](https://www.nagios.org/) for non-PSU services | smart2 | [duvel.galaxyproject.org/nagios](https://duvel.galaxyproject.org/nagios/) |
-| `athena` | `gxsite` (Hub)<br/>`root` (admin) | Hub | EC2 | [galaxyproject.org](https://galaxyproject.org/) |
-| `radegast` | `shed`<br/>`root` (admin) | Toolshed<br/>Test Toolshed | `smart2` | [toolshed.g2.bx.psu.edu](https://toolshed.g2.bx.psu.edu/)<br/>[testtoolshed.g2.bx.psu.edu](https://testtoolshed.g2.bx.psu.edu/) |
+| `newtrail` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>DNS<br/>galaxyproject.org email | EC2 | |
+| `artifact` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>DNS<br/>galaxyproject.org email | EC2 | |
+| `duvel` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>DNS | smart3 | |
+| `radegast` | `shed`<br/>`gxsrc`<br/>`root` (admin) | Toolshed | `smart2` | [toolshed.g2.bx.psu.edu](https://toolshed.g2.bx.psu.edu/) |
+| `testtoolshed` | `shed`<br/>`gxsrc`<br/>`ubuntu` (admin) | Test Toolshed | [Jetstream](https://jetstream-cloud.org/) @ TACC | [testtoolshed.g2.bx.psu.edu](https://testtoolshed.g2.bx.psu.edu/) |
 | `orval` | `sites`<br/>`depot`<br/>`bioarchive`<br/>`singularity`<br/>`root` (admin) | depot | `orval.p` | [depot.galaxyproject.org](https://depot.galaxyproject.org) |
+| `stats` | `root` (admin) | InfluxDB/Grafana | `smart3` | [stats.galaxyproject.org](https://stats.galaxyproject.org/) |
 | `rodenbach` | `root` (admin) | DHCP<br/>TFTP<br/>PSU local network services | metal | |
+| `n0`-`n14` (except `n3`) | `jenkins`<br/>`root` (admin) | Jenkins workers | metal | |
+| `leeroy` | `jenkins`<br/>`root` (admin) | Jenkins server | metal | Alias of `n3` |
+
+### Non-host Cloud Services
+
+| name | login | purpose | provider |
+| --- | --- | --- | --- |
+| `wheels` | `galaxy-wheels` IAM user | [wheels.galaxyproject.org](https://wheels.galaxyproject.org/) | S3/CloudFront |
+| `docs` | `galaxy-docs` IAM user | [docs.galaxyproject.org](https://docs.galaxyproject.org/) | S3/CloudFront |
+| `galaxyproject.org` | `galaxy-hub` IAM user | [galaxyproject.org](https://galaxyproject.org/) | S3/CloudFront |
+| `status` | `infrastructure@galaxyproject.org` | Galaxy services status | [statuspage.io](https://statuspage.io) |

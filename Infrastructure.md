@@ -75,7 +75,7 @@ All virtualization hosts run [SmartOS](http://smartos.org/) unless otherwise not
 | host | login | purpose | virtualization host | notes |
 | --- | --- | --- | --- | --- |
 | `newtrail` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>DNS<br/>galaxyproject.org email | EC2 | |
-| `artifact` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>DNS<br/>galaxyproject.org email | EC2 | |
+| `artifact` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>DNS<br/>galaxyproject.org email<br/>Website proxies | EC2 | Proxies [galaxyproject.org](https://galaxyproject.org/), [training.galaxyproject.org](https://training.galaxyproject.org/) |
 | `duvel` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>DNS | smart3 | |
 | `radegast` | `shed`<br/>`gxsrc`<br/>`root` (admin) | Toolshed | `smart2` | [toolshed.g2.bx.psu.edu](https://toolshed.g2.bx.psu.edu/) |
 | `testtoolshed` | `shed`<br/>`gxsrc`<br/>`ubuntu` (admin) | Test Toolshed | [Jetstream](https://jetstream-cloud.org/) @ TACC | [testtoolshed.g2.bx.psu.edu](https://testtoolshed.g2.bx.psu.edu/) |
@@ -91,5 +91,7 @@ All virtualization hosts run [SmartOS](http://smartos.org/) unless otherwise not
 | --- | --- | --- | --- |
 | `wheels` | `galaxy-wheels` IAM user | [wheels.galaxyproject.org](https://wheels.galaxyproject.org/) | S3/CloudFront |
 | `docs` | `galaxy-docs` IAM user | [docs.galaxyproject.org](https://docs.galaxyproject.org/) | S3/CloudFront |
-| `galaxyproject.org` | `galaxy-hub` IAM user | [galaxyproject.org](https://galaxyproject.org/) | S3/CloudFront |
+| `galaxyproject.org` | `galaxy-hub` IAM user | [galaxyproject.org](https://galaxyproject.org/) | S3/EC2 (`artifact`) |
+| `training` | | [training.galaxyproject.org](https://training.galaxyproject.org/) | S3/GitHub Pages (live)<br/>S3/EC2 (`artifact`) (archive) |
+| `biostar.usegalaxy.org` | | [biostar.usegalaxy.org](https://biostar.usegalaxy.org/) archive | S3/EC2 (`artifact`) |
 | `status` | `infrastructure@galaxyproject.org` | Galaxy services status | [statuspage.io](https://statuspage.io) |

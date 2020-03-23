@@ -72,6 +72,8 @@ All virtualization hosts run [SmartOS](http://smartos.org/) unless otherwise not
 
 ### Service Hosts
 
+Our standalone AWS account (`infrastructure@...`) is being phased out in favor of the [Penn State Cloud Program](https://cloud.psu.edu/) due to contract advantages and simplified billing. At this time, you must have a Penn State Access Account (i.e. you must be a PSU employee) to gain access to the AWS Dashboard for these services.
+
 | host | login | purpose | virtualization host | notes |
 | --- | --- | --- | --- | --- |
 | `newtrail` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>DNS<br/>galaxyproject.org email | EC2 | |

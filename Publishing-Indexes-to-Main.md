@@ -42,7 +42,7 @@ I copy this to CVMFS as:
 
 Location files are copied from their DM paths (`/galaxy-repl/test/tool_data/...`) to `/cvmfs/data.galaxyproject.org/managed/location` and paths are updated to the correct locations in CVMFS.
 
-You can force these to be rapidly distributed by logging in to them as `g2test` and running `cvmfs_server snapshot data.galaxyproject.org && systemctl restart squid`, then wiping the cache on Main servers (`galaxy-web-{01..04}`) with `/usr/local/bin/cvmfs_wipecache` (sorry, no automated process yet) but if you don't do this, changes should propagate over a few hours. Main may need to be restarted (gracefully) to pick up the new indexes on the web handlers (`galaxy-web-{05,06}`).
+You can force these to be rapidly distributed by logging in to the stratum 1 CVMFS servers as `g2test` and running `cvmfs_server snapshot data.galaxyproject.org && systemctl restart squid`, then wiping the cache on Main servers (`galaxy-web-{01..04}`) with `/usr/local/bin/cvmfs_wipecache` (sorry, no automated process yet) but if you don't do this, changes should propagate over a few hours. Main may need to be restarted (gracefully) to pick up the new indexes on the web handlers (`galaxy-web-{05,06}`).
 
 ```
 [g2main@galaxy-web-05 ~]$ galaxyctl graceful

@@ -18,6 +18,7 @@ For Main:
 For Test:
 - [[Updating Galaxy Test]]
 - [[Installation on Test]] (for Test tool installs)
+- [[Connecting to TACC iRODS server]]
 
 Other Topics
 - [[Getting Set Up At TACC]]

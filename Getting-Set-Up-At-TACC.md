@@ -21,6 +21,7 @@ Create virtualenvs like so:
 ```console
 $ virtualenv ansible
 $ . ./ansible/bin/activate
+(ansible)$ pip install --upgrade pip
 (ansible)$ pip install ansible
 ```
 

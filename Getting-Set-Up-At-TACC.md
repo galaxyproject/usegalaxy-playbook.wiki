@@ -67,20 +67,7 @@ This allows you to run Ansible like:
 ```console
 $ pass ansible/vault/usegalaxy | ansible-playbook --vault=/bin/cat ...
 ```
-
-A handy alias might be:
-
-```bash
-alias use-playbook='pass ansible/vault/usegalaxy | ansible-playbook --vault=/bin/cat'
-```
-
-Then use with (for example):
-
-```console
-$ use-playbook -i stage/inventory galaxy_configs.yml
-```
-
-However, this shell function should make your life much easier:
+However, this shell function should make your life much easier (add it to your ~/.bashrc):
 
 ```bash
 ansible-env() {

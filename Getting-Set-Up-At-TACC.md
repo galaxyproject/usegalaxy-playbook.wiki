@@ -38,7 +38,7 @@ $ git clone https://github.com/galaxyproject/password-store.git ~/.password-stor
 ``` 
 
 
-Then set up `gpg-agent` by adding to your shell startup files:
+Then set up `gpg-agent` by adding the following to your .bashrc file:
 
 ```bash
 gpg_agent_info="${HOME}/.gnupg/gpg_agent_info"

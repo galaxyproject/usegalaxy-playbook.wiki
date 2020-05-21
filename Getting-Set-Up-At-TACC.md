@@ -14,14 +14,14 @@ Host *.tacc.utexas.edu
 
 Now `ssh galaxy04.tacc.utexas.edu`.
 
-Install Ansible, see [requirements](AAA-REQUIREMENTS)
+Install Ansible per instructions below (see [requirements](AAA-REQUIREMENTS))
 
 Create virtualenvs like so:
 
 ```console
 $ virtualenv ansible
 $ . ./ansible/bin/activate
-(ansible)$ pip install 'ansible<2.4'
+(ansible)$ pip install ansible
 ```
 
 Don't forget to recursively clone the playbook:

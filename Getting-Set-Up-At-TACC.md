@@ -119,4 +119,4 @@ It is used like so:
 $ ansible-env test update [additional ansible-playbook options...]
 ```
 
-Go to usegalaxy-playbook folder (cd use galaxy-playbook), then run ansible-env without args to see available environments. Run with an environment arg but without an operation arg to see available operations.
+Go to usegalaxy-playbook folder (cd usegalaxy-playbook), then run ansible-env without args to see available environments. Run with an environment arg but without an operation arg to see available operations.

@@ -56,8 +56,11 @@ else
 fi
 ```
 
-You also need to import your public and private gpg keys onto the galaxy04. Guide [here](https://www.phildev.net/pgp/gpg_moving_keys.html)
+You also need to import your public and private gpg keys onto the galaxy04. Guide [here](https://www.phildev.net/pgp/gpg_moving_keys.html). You can copy all your GnuPG data with the following command (Replace kxk302 with your user ID):
 
+```console
+scp -r ~/.gnupg kxk302@galaxy04.tacc.utexas.edu:~
+```
 
 This allows you to run Ansible like:
 

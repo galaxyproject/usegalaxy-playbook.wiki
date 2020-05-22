@@ -1,6 +1,6 @@
 ## Before you begin
 
-See [[Getting Set Up At TACC]]. Make sure you meet the [requirements](AAA-REQUIREMENTS).'
+See [[Getting Set Up At TACC]]. Make sure you meet the [requirements](AAA-REQUIREMENTS).
 
 ## Branch
 

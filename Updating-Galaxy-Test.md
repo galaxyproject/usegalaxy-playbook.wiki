@@ -8,7 +8,7 @@ The branch that Galaxy is running is configured in `usegalaxy-playbook/env/test/
 
 ## Client Build
 
-As of 18.09, the client always needs to be built regardless of branch. This is done by Ansible. If you need to update the client without updating Galaxy itself, you can do so with `ansible-env test client`.
+As of 18.09, the client always needs to be built regardless of branch. This is done by Ansible. If you need to update the client without updating Galaxy itself, you can do so with `ansible-env test client`. Note that client build is done as part of the update procedure, described below.
 
 ## Update Procedure
 

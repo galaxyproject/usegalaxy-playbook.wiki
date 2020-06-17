@@ -37,3 +37,5 @@ As of 2019-04-09, Test runs from Python 3.6 installed via the tool depenency Con
 ```console
 $ /cvmfs/test.galaxyproject.org/deps/_conda/bin/conda install -n _galaxy_ certifi=YYYY.MM.DD
 ```
+
+If the `ansible-galaxy role install -r requirements.yml` step does nothing, returns cleanly, but subsequent steps indicate missing playbooks, then you probably have too old a version of ansible-galaxy.  Make sure you update to 2.9+

@@ -29,6 +29,9 @@ user@galaxy04$ git add -- .
 user@galaxy04$ git commit -m 'Update Test'
 user@galaxy04$ git push
 ```
+## Updating Configuration (new config options, files, etc)
+
+If you need to update configuration, use `make test-config`.
 
 ## Bugs
 

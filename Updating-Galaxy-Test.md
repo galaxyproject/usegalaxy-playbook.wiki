@@ -32,6 +32,19 @@ user@galaxy04$ git commit -m 'Update Test'
 user@galaxy04$ git push
 ```
 
+To abort a transaction (Updating Galaxy, Installing Tools, etc.):
+```
+user@galaxy04$ ssh g2test@cvmfs0-psu1.galaxyproject.org (from your laptop)
+user@galaxy04$ cvmfs_server abort test.galaxyproject.org (or Main or Reference Data repos)
+```
+
+To view Galaxy logs to see if it has re-started:
+```
+user@galaxy04$ supervisorctl status (to see which Test Galaxy node is running)
+user@galaxy04$ ssh g2test@galaxy07.tacc.utexas.edu
+user@galaxy04$ tail -f /srv/galaxy/test/log/zergling0 (or zergling1)
+```
+
 ## Bugs
 
 As of 2019-04-09, Test runs from Python 3.6 installed via the tool depenency Conda in the env `_galaxy_`. However, this has been done *without* a virtualenv as described in the 19.01 docs. Conda's Python has a few dependencies, one of which is `certifi`, also one of Galaxy's dependencies. When Galaxy's pinned version of `certifi` changes, installing the new version with `pip` (as performed by Ansible) will fail. We need a proper solution for this, but in the meantime, the solution is to update `certifi` prior to updating Galaxy with e.g.:

@@ -14,7 +14,7 @@ Table of Contents
 For Main:
 - [[Updating Galaxy Main]]
 - [[Installation on Main]] (for Main tool installs)
-- [[Viewing Job Log on Main]]
+- [[Viewing Job Log on Main (If you are NOT an admin)]]
 
 For Test:
 - [[Updating Galaxy Test]]

@@ -40,9 +40,9 @@ user@galaxy04$ cvmfs_server abort test.galaxyproject.org (or Main or Reference D
 
 To view Galaxy logs to see if it has re-started:
 ```
-user@galaxy04$ supervisorctl status (to see which Test Galaxy node is running)
 user@galaxy04$ ssh g2test@galaxy07.tacc.utexas.edu
-user@galaxy04$ tail -f /srv/galaxy/test/log/zergling0 (or zergling1)
+user@galaxy04$ supervisorctl status (to see which Test Galaxy node is running)
+user@galaxy04$ tail -f /srv/galaxy/test/log/zergling0.log (or zergling1)
 ```
 
 ## Bugs

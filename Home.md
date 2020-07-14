@@ -20,6 +20,7 @@ For Test:
 - [[Updating Galaxy Test]]
 - [[Installation on Test]] (for Test tool installs)
 - [[Connecting to Test iRODS server on TACC]]
+- [[Viewing Job Log on Test (If you are NOT an admin)]]
 
 Other Topics
 - [[Getting Set Up At TACC]]

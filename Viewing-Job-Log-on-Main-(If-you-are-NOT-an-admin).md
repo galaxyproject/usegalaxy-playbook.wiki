@@ -5,4 +5,4 @@
 5. Add the following to your ~/.bashrc: 'export PGDATABASE=galaxy_main'. Run 'source ~/.bashrc' so the current shell sees the exported value.
 6. Run 'gxadmin query job-info id', where id is the decoded job id from step 3. Write down the 'hostname' field then log out.
 7. Login to galaxy-web-03 or galaxy-web-04 based on the output of gxadmin query result in previous step via 'ssh -A kxk302@galaxy-web-03.tacc.utexas.edu'. Use your userid instead of kxk302.
-8. View the log via 'grep -rn '29395753' /srv/galaxy/main/log/handler0.log'
+8. View the log via 'grep -rn 'id' /srv/galaxy/main/log/handler0.log'. id is the decoded job id from step 3. grep handler1.log if the handler field in step 6 was 'main_handler1'

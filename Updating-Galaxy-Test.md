@@ -47,7 +47,7 @@ user@galaxy04$ tail -f /srv/galaxy/test/log/zergling0.log (or zergling1)
 
 ## Bugs
 
-As of 2019-04-09, Test runs from Python 3.6 installed via the tool depenency Conda in the env `_galaxy_`. However, this has been done *without* a virtualenv as described in the 19.01 docs. Conda's Python has a few dependencies, one of which is `certifi`, also one of Galaxy's dependencies. When Galaxy's pinned version of `certifi` changes, installing the new version with `pip` (as performed by Ansible) will fail. We need a proper solution for this, but in the meantime, the solution is to update `certifi` prior to updating Galaxy with e.g.:
+As of 2019-04-09, Test runs from Python 3.6 installed via the tool dependency Conda in the env `_galaxy_`. However, this has been done *without* a virtualenv as described in the 19.01 docs. Conda's Python has a few dependencies, one of which is `certifi`, also one of Galaxy's dependencies. When Galaxy's pinned version of `certifi` changes, installing the new version with `pip` (as performed by Ansible) will fail. We need a proper solution for this, but in the meantime, the solution is to update `certifi` prior to updating Galaxy with e.g.:
 
 ```console
 $ /cvmfs/test.galaxyproject.org/deps/_conda/bin/conda install -n _galaxy_ certifi=YYYY.MM.DD

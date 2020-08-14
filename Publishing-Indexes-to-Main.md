@@ -58,6 +58,8 @@ If you _really_ want to watch the workers spin up and down while this is going o
 
 Jetstream mounts `/cvmfs/data.galaxyproject.org`, so nothing should be necessary to make the data available on Jetstream
 
+### Legacy, no longer required, documented for posterity:
+
 ### Stampede and Bridges
 
 Stampede and Bridges do not mount CVMFS, so it's necessary to copy the data. Stampede is currently behind and I need to change some things to update it, but it should be working fine for most data. At present, the only tool running on Bridges that needs reference data is (RNA) STAR, so I copied those by hand. However, due to the path changes we make for Main, the following information is relevant:

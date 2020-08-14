@@ -60,6 +60,8 @@ Jetstream mounts `/cvmfs/data.galaxyproject.org`, so nothing should be necessary
 
 ### Legacy, no longer required, documented for posterity:
 
+With the Parrot connector, CVMFS is now available on Bridges, so the following section is for anyone curious.
+
 ### Stampede and Bridges
 
 Stampede and Bridges do not mount CVMFS, so it's necessary to copy the data. Stampede is currently behind and I need to change some things to update it, but it should be working fine for most data. At present, the only tool running on Bridges that needs reference data is (RNA) STAR, so I copied those by hand. However, due to the path changes we make for Main, the following information is relevant:

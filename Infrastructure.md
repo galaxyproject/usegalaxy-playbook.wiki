@@ -63,7 +63,7 @@ All virtualization hosts run [SmartOS](http://smartos.org/) unless otherwise not
 
 | host | guests | notes |
 | --- | --- | --- |
-| `smart1` | `nat1`<br/>`jeltz` | Hosts NAT for Jenkins workers `n0`-`n14`, datacache server |
+| `smart1` | `nat1`<br/>`jeltz`<br/>`eddie` | Hosts NAT for Jenkins workers `n0`-`n14`, datacache server, Test Toolshed |
 | `smart2` | `radegast` | Hosts Main Toolshed |
 | `smart3` | `duvel`<br/>`stats`<br/>`cvmfs0-psu1` | Hosts InfluxDB/Grafana, Galaxy Test CVMFS repo |
 | `thumper.p` | `cvmfs1-psu0`<br/> | Hosts CVMFS stratum 1 |
@@ -80,7 +80,7 @@ Our standalone AWS account (`infrastructure@...`) is being phased out in favor o
 | `artifact` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>DNS<br/>galaxyproject.org email<br/>Website proxies | EC2 | Proxies [galaxyproject.org](https://galaxyproject.org/), [training.galaxyproject.org](https://training.galaxyproject.org/) |
 | `duvel` | `root` (admin) | LDAP<br/>Kerberos KDC<br/>DNS | smart3 | |
 | `radegast` | `shed`<br/>`gxsrc`<br/>`root` (admin) | Toolshed | `smart2` | [toolshed.g2.bx.psu.edu](https://toolshed.g2.bx.psu.edu/) |
-| `testtoolshed` | `shed`<br/>`gxsrc`<br/>`ubuntu` (admin) | Test Toolshed | [Jetstream](https://jetstream-cloud.org/) @ TACC | [testtoolshed.g2.bx.psu.edu](https://testtoolshed.g2.bx.psu.edu/) |
+| `eddie` | `shed`<br/>`gxsrc`<br/>`root` (admin) | Test Toolshed | `smart1` | [testtoolshed.g2.bx.psu.edu](https://testtoolshed.g2.bx.psu.edu/) |
 | `orval` | `sites`<br/>`depot`<br/>`bioarchive`<br/>`singularity`<br/>`root` (admin) | depot | `orval.p` | [depot.galaxyproject.org](https://depot.galaxyproject.org) |
 | `stats` | `root` (admin) | InfluxDB/Grafana | `smart3` | [stats.galaxyproject.org](https://stats.galaxyproject.org/) |
 | `rodenbach` | `root` (admin) | DHCP<br/>TFTP<br/>PSU local network services | metal | |

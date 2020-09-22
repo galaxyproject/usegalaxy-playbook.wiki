@@ -24,7 +24,8 @@ user@galaxy04$ . ./ansible/bin/activate
 user@galaxy04$ cd usegalaxy-playbook
 user@galaxy04$ git pull && git submodule update
 user@galaxy04$ ansible-galaxy -p roles install -r requirements.yml   # use --force if role versions have changed
-user@galaxy04$ ansible-env main update --limit='!pulsargalaxyservers' && ansible-env main update --limit=pulsargalaxyservers && ansible-env main static
+user@galaxy04% make main-update
+user@galaxy04% make main-static
 user@galaxy04$ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
 user@galaxy04$ git add -- .
 user@galaxy04$ git commit -m 'Update Main'

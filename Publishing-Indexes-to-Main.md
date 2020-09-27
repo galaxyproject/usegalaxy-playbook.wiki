@@ -27,6 +27,7 @@ $ cvmfs_server transaction data.galaxyproject.org
 $ /cvmfs/data.galaxyproject.org/managed/bin/managed.py <index>   # where <index> is a key in `locmap`
 $ cvmfs_server publish -a <some_tag> -m <some_message> data.galaxyproject.org
 ```
+NOTE: If the transaction is too large, your SSH session might time out before the publish command finishes, aborting the publish. To prevent this, one can use something like `tmux`, `screen`, or `nohup`.
 
 A bit about what's going on: `managed.py` is essentially rsyncing data from Corral @ TACC into CVMFS, and modifying paths/location files as it does. We probably should not modify the data paths, but I chose to do so for easing the CVMFS catalog size splits. Where DM data is installed at:
 

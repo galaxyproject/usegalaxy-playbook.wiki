@@ -17,8 +17,6 @@ As of 18.09, the client always needs to be built regardless of branch. This is d
 I've been unsuccessful in getting Ansible to properly update the `galaxy_commit_id` variable in the middle of a playbook run. As a result, the Galaxy clone on Pulsar servers would be updated to the *previous* version of Galaxy (the version in `env/main/files/galaxy/galaxy_version.yml` at the time of first running `ansible-env main update`) and the commit hash in `welcome.html` was also being set to the previous version. As a temporary solution, you can run these three processes separately, as shown in the instructions below.
 
 ```sh-session
-user@local$ pass psc/xcgalaxy/ssh/private | ssh-add -
-user@local$ pass tacc/xcgalaxy/ssh/private | ssh-add -
 user@galaxy04$ ssh -A galaxy04.tacc.utexas.edu
 user@galaxy04$ . ./ansible/bin/activate
 user@galaxy04$ cd usegalaxy-playbook

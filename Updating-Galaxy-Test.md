@@ -17,7 +17,6 @@ I've been unsuccessful in getting Ansible to properly update the `galaxy_commit_
 Note this does not update configurations, see [changing configuration](https://github.com/galaxyproject/usegalaxy-playbook/wiki/Changing-configuration) in the sidebar for info on that.
 
 ```sh-session
-user@local$ pass psc/xcgalaxy/ssh/private | ssh-add -
 user@galaxy04$ ssh -A galaxy04.tacc.utexas.edu
 user@galaxy04$ . ./ansible/bin/activate
 user@galaxy04$ cd usegalaxy-playbook

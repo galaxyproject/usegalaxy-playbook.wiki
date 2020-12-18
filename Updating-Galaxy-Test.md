@@ -16,6 +16,8 @@ I've been unsuccessful in getting Ansible to properly update the `galaxy_commit_
 
 Note this does not update configurations, see [changing configuration](https://github.com/galaxyproject/usegalaxy-playbook/wiki/Changing-configuration) in the sidebar for info on that.
 
+**Before running the following commands**, make sure to add your SSH keys by running `ssh-add` on your local machine.
+
 ```sh-session
 user@galaxy04$ ssh -A galaxy04.tacc.utexas.edu
 user@galaxy04$ . ./ansible/bin/activate

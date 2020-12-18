@@ -16,7 +16,23 @@ I've been unsuccessful in getting Ansible to properly update the `galaxy_commit_
 
 Note this does not update configurations, see [changing configuration](https://github.com/galaxyproject/usegalaxy-playbook/wiki/Changing-configuration) in the sidebar for info on that.
 
-**Before running the following commands**, make sure to add your SSH keys by running `ssh-add` on your local machine.
+**Before running the following commands**, make sure to add your SSH keys by running `ssh-add` on your local machine. Also, after ssh'ing to galaxy04, update the ~/.ssh/config file as follows (credit goes to Dave B.):
+
+```
+Host cvmfs0-psu1.galaxyproject.org
+    HostName 127.0.0.1
+    Port 2222
+Host *
+    Compression yes
+    ConnectTimeout 10
+    ControlMaster auto
+    ControlPath /tmp/.ssh_control-%r@%h:%p
+    ControlPersist 4h
+    ForwardAgent yes
+    ServerAliveInterval 120
+    StreamLocalBindUnlink yes
+    KeepAlive yes
+```
 
 ```sh-session
 user@galaxy04$ ssh -A galaxy04.tacc.utexas.edu

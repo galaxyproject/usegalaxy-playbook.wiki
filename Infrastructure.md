@@ -51,7 +51,7 @@ These hosts live under the `.galaxyproject.org` domain. CVMFS contents are also 
 | `jetstream-tacc0.galaxyproject.org` | `centos` | Pulsar<br/>Slurm controller<br/>Docker Swarm manager | [Jetstream](https://jetstream-cloud.org/) @ TACC |
 | `jeltz.galaxyproject.org` | `root` | Docker Swarm manager | Guest of [smart1](#virtualization-hosts) |
 | `login2.stampede2.tacc.utexas.edu` | `xcgalaxy` | Pulsar<br/>Test/Main megablast/lastz and manual submissions | [TACC Stampede2](https://www.tacc.utexas.edu/systems/stampede2), login from `galaxy04` only |
-| `br005.bridges.psc.edu` | `xcgalaxy` | Pulsar<br/>Large memory tools (Trinity, Unicycler, etc.) | [PSC Bridges](https://www.psc.edu/bridges) |
+| `vm027.bridges.psc.edu` | `xcgalaxy` | Pulsar<br/>Large memory tools (Trinity, Unicycler, etc.) | [PSC Bridges](https://www.psc.edu/bridges) |
 
 ## galaxyproject.org resources
 

@@ -29,3 +29,7 @@ user@galaxy04$ git add -- .
 user@galaxy04$ git commit -m 'Update Main'
 user@galaxy04$ git push
 ```
+
+## Installing and/or updating internal tool dependencies
+If you're updating to a new Galaxy release make sure all built-in tool dependencies are installed.
+You can do this using the instructions at https://github.com/galaxyproject/usegalaxy-playbook/wiki/Installation-on-Main#deprecated-manual-installation

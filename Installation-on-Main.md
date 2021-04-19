@@ -16,7 +16,7 @@ In the commands below fill the `{server_name}` as appropriate (usegalaxy.org, te
         1. Run `make TOOLSET=test.galaxyproject.org OWNER={repo_owner} update-trusted` for every owner in your yml file, then run `$ make TOOLSET={server_name} fix`, and then `$ git add <file>` only the updates that you care about.
     - **UPDATE REPO**
         1. Find the yml and yml.lock files with the repository entries. Add the changeset hash of repo's desired *installable revision* to the yml.lock file [example](https://github.com/galaxyproject/usegalaxy-tools/pull/80/files#diff-2e7bd27ec27fa6be24b5689cebc77defR62-R64)
-        - Alternatively run `$ make TOOLSET={server_name} fix` and then `$ git add <file>` only the updates that you care about.
+        - Alternatively, run `make TOOLSET=test.galaxyproject.org OWNER={repo_owner} update-trusted` for every owner in your yml file, then run `$ make TOOLSET={server_name} fix`, and then `$ git add <file>` only the updates that you care about.
 1. Run `make TOOLSET={server_name} lint`
 1. Commit `{server_name}/<repo>.yaml{.lock}`
 1. Create a PR against the `master` branch of [usegalaxy-tools](https://github.com/galaxyproject/usegalaxy-tools)

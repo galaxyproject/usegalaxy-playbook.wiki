@@ -20,6 +20,7 @@ I've been unsuccessful in getting Ansible to properly update the `galaxy_commit_
 user@galaxy04$ ssh -A galaxy04.tacc.utexas.edu
 user@galaxy04$ . ./ansible/bin/activate
 user@galaxy04$ cd usegalaxy-playbook
+user@galaxy04$ git checkout main
 user@galaxy04$ git pull && git submodule update
 user@galaxy04$ ansible-galaxy role install -r requirements.yml   # use --force if role versions have changed
 user@galaxy04% make main-update

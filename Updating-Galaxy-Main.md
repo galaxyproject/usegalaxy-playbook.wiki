@@ -4,7 +4,7 @@ See [[Getting Set Up At TACC]]. Make sure you meet the [requirements](AAA-REQUIR
 
 ## On Branches
 
-The branch that Galaxy is running is configured in `env/main/group_vars/all.yml`. Sometimes this config is set to a specific revision and branch setting is commented out, in those cases you will experience playbook fail if you do not change the revision.
+The branch that Galaxy is running is configured in `env/main/group_vars/all/all.yml`. Sometimes this config is set to a specific revision and branch setting is commented out, in those cases you will experience playbook fail if you do not change the revision.
 
 Most of the time, main runs the latest `release_YY.MM`, but if `dev` commits are needed on Main, we will occasionally create a `usegalaxy` branch from `release_YY.MM` and cherry-pick `dev` commits in to it. If the branch is currently `usegalaxy` and not `release_YY.MM`, you should merge Main's current release branch into `usegalaxy` on Github first.
 

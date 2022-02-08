@@ -18,7 +18,6 @@ The admin login (for those with access) for all hosts in this section is `root`.
 | host | login | purpose | aliases |
 | --- | --- | --- | --- |
 | `galaxy04` | `g2main` (update main) | [CVMFS release manager (stratum 0)](http://cvmfs.readthedocs.io/en/stable/cpt-repo.html) server for the `main.galaxyproject.org` CVMFS repo | [cvmfs0-tacc0.galaxyproject.org](https://cvmfs0-tacc0.galaxyproject.org/)<br/>[main-installer.galaxyproject.org](https://main-installer.galaxyproject.org/) |
-| `galaxy06` | | Sentry server for Test/Main/Sheds | [sentry.galaxyproject.org](https://sentry.galaxyproject.org/) |
 | `galaxy07` | `g2test`<br/>`gxsrc` | Galaxy Test web, jobs, and database server, data manager server | [test.galaxyproject.org](https://test.galaxyproject.org/)<br/>[test-datamanager.galaxyproject.org](https://test-datamanager.galaxyproject.org/) |
 | `galaxy08` | | RabbitMQ and Slurm controller | |
 | `galaxy-web-03`<br/>`galaxy-web-04` | `g2main`<br/>`gxsrc` | Galaxy Main job handlers, also handle Pulsar staging for XSEDE resources with uWSGI and the nginx upload module | [galaxy-web-03.galaxyproject.org](https://galaxy-web-03.galaxyproject.org)<br/>[galaxy-web-04.galaxyproject.org](https://galaxy-web-04.galaxyproject.org) |
@@ -63,7 +62,7 @@ All virtualization hosts run [SmartOS](http://smartos.org/) unless otherwise not
 
 | host | guests | notes |
 | --- | --- | --- |
-| `smart1` | `nat1`<br/>`jeltz`<br/>`eddie` | Hosts NAT for Jenkins workers `n0`-`n14`, datacache server, Test Toolshed |
+| `smart1` | `nat1`<br/>`jeltz`<br/>`eddie`<br/>`sentry` | Hosts NAT for private network hosts, datacache server, Test Toolshed |
 | `smart2` | `radegast` | Hosts Main Toolshed |
 | `smart3` | `duvel`<br/>`stats`<br/>`cvmfs0-psu1` | Hosts InfluxDB/Grafana, Galaxy Test CVMFS repo |
 | `thumper.p` | `cvmfs1-psu0`<br/> | Hosts CVMFS stratum 1 |
@@ -83,6 +82,7 @@ Our standalone AWS account (`infrastructure@...`) is being phased out in favor o
 | `eddie` | `shed`<br/>`gxsrc`<br/>`root` (admin) | Test Toolshed | `smart1` | [testtoolshed.g2.bx.psu.edu](https://testtoolshed.g2.bx.psu.edu/) |
 | `orval` | `sites`<br/>`depot`<br/>`bioarchive`<br/>`singularity`<br/>`root` (admin) | depot | `orval.p` | [depot.galaxyproject.org](https://depot.galaxyproject.org) |
 | `stats` | `root` (admin) | InfluxDB/Grafana | `smart3` | [stats.galaxyproject.org](https://stats.galaxyproject.org/) |
+| `sentry` | `root` (admin) | Sentry | `smart1` | [sentry.galaxyproject.org](https://sentry.galaxyproject.org/) |
 | `rodenbach` | `root` (admin) | DHCP<br/>TFTP<br/>PSU local network services | metal | |
 | `n0`-`n14` (except `n3`) | `jenkins`<br/>`root` (admin) | Jenkins workers | metal | |
 | `leeroy` | `jenkins`<br/>`root` (admin) | Jenkins server | metal | Alias of `n3` |

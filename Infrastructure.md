@@ -62,9 +62,10 @@ All virtualization hosts run [SmartOS](http://smartos.org/) unless otherwise not
 
 | host | guests | notes |
 | --- | --- | --- |
-| `smart1` | `nat1`<br/>`jeltz`<br/>`eddie`<br/>`sentry` | Hosts NAT for private network hosts, datacache server, Test Toolshed |
+| `smart1` | `nat1`<br/>`jeltz`<br/>`eddie`<br/>`sentry` | Hosts NAT for private network hosts, datacache server, Test Toolshed, Sentry |
 | `smart2` | `radegast` | Hosts Main Toolshed |
 | `smart3` | `duvel`<br/>`stats`<br/>`cvmfs0-psu1` | Hosts InfluxDB/Grafana, Galaxy Test CVMFS repo |
+| `smart5` | `leeroy`<br/>`jenkins0` | Hosts Jenkins server/worker |
 | `thumper.p` | `cvmfs1-psu0`<br/> | Hosts CVMFS stratum 1 |
 | `westvleteren.p` | `cvmfs0-psu0`<br/>`westvleteren` | Backups<br/>CVMFS data repo |
 | `orval.p` | `orval` | [depot.galaxyproject.org](https://depot.galaxyproject.org) |
@@ -84,8 +85,8 @@ Our standalone AWS account (`infrastructure@...`) is being phased out in favor o
 | `stats` | `root` (admin) | InfluxDB/Grafana | `smart3` | [stats.galaxyproject.org](https://stats.galaxyproject.org/) |
 | `sentry` | `root` (admin) | Sentry | `smart1` | [sentry.galaxyproject.org](https://sentry.galaxyproject.org/) |
 | `rodenbach` | `root` (admin) | DHCP<br/>TFTP<br/>PSU local network services | metal | |
-| `n0`-`n14` (except `n3`) | `jenkins`<br/>`root` (admin) | Jenkins workers | metal | |
-| `leeroy` | `jenkins`<br/>`root` (admin) | Jenkins server | metal | Alias of `n3` |
+| `leeroy` | `jenkins`<br/>`root` (admin) | Jenkins server | `smart5` | [jenkins.galaxyproject.org](https://jenkins.galaxyproject.org/) |
+| `jenkins0` | `jenkins`<br/>`root` (admin) | Jenkins worker | `smart5` | |
 
 ### Non-host Cloud Services
 

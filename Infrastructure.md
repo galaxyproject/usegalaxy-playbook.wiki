@@ -46,9 +46,10 @@ These hosts live under the `.galaxyproject.org` domain. CVMFS contents are also 
 
 | host | login | purpose | notes |
 | --- | --- | --- | --- |
-| `jetstream-iu0.galaxyproject.org` | `centos` | Pulsar<br/>Slurm controller<br/>Docker Swarm manager | [Jetstream](https://jetstream-cloud.org/) @ IU |
-| `jetstream-tacc0.galaxyproject.org` | `centos` | Pulsar<br/>Slurm controller<br/>Docker Swarm manager | [Jetstream](https://jetstream-cloud.org/) @ TACC |
-| `jeltz.galaxyproject.org` | `root` | Docker Swarm manager | Guest of [smart1](#virtualization-hosts) |
+| `jetstream2.galaxyproject.org` | `rocky` | Pulsar<br/>Slurm controller | [Jetstream2](https://jetstream-cloud.org/) |
+| `jetstream-iu0.galaxyproject.org` | `centos` | Pulsar<br/>Slurm controller | [Jetstream](https://jetstream-cloud.org/) @ IU |
+| `jetstream-tacc0.galaxyproject.org` | `centos` | Pulsar<br/>Slurm controller | [Jetstream](https://jetstream-cloud.org/) @ TACC |
+| `jeltz.galaxyproject.org` | `root` | datacache | Guest of [smart1](#virtualization-hosts) |
 | `login2.stampede2.tacc.utexas.edu` | `xcgalaxy` | Pulsar<br/>Test/Main megablast/lastz and manual submissions | [TACC Stampede2](https://www.tacc.utexas.edu/systems/stampede2), login from `galaxy04` only |
 | `vm027.bridges.psc.edu` | `xcgalaxy` | Pulsar<br/>Large memory tools (Trinity, Unicycler, etc.) | [PSC Bridges](https://www.psc.edu/bridges) |
 

@@ -4,6 +4,8 @@ For best results (and for it to work at all for Main) you'll need to run from in
 
 You'll want to perform these steps as your own TACC user. If you don't have a TACC user or are unable to log in to our TACC hosts, create an account at the [TACC Portal](https://portal.tacc.utexas.edu) and send your TACC username to Nate.
 
+Your TACC user will also need various privileges give Nate your public key and ask nicely for assistance.
+
 First, on your own system, configure SSH agent forwarding by adding the following to your `~/.ssh/config`:
 
 ```

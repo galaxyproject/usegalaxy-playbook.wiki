@@ -1,14 +1,11 @@
 ## Before you begin
 
-See [[Getting Set Up At TACC]]. Make sure you meet the [requirements](AAA-REQUIREMENTS).
+* See [[Getting Set Up At TACC]]. 
+* Make sure you meet the [requirements](AAA-REQUIREMENTS).
 
 ## Branch
 
 The branch that Galaxy is running is configured in `usegalaxy-playbook/env/test/group_vars/all/all.yml`.
-
-## Client Build
-
-As of 18.09, the client always needs to be built regardless of branch. This is done by Ansible. If you need to update the client without updating Galaxy itself, you can do so with `ansible-env test client`. Note that client build is done as part of the update procedure, described below.
 
 ## Update Procedure
 
@@ -42,7 +39,10 @@ user@galaxy04$ git checkout main
 user@galaxy04$ git pull && git submodule update
 user@galaxy04$ ansible-galaxy role install -r requirements.yml   # use --force if role versions have changed
 user@galaxy04$ make test-update
-user@galaxy04$ make test-static
+...
+here it will fail on the gravity restart step after performing the update, ignore
+...
+user@galaxy04$ make test-snapshot && make test-static && make test-restart
 user@galaxy04$ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
 user@galaxy04$ git add -- .
 user@galaxy04$ git commit -m 'Update Test'
@@ -52,15 +52,23 @@ user@galaxy04$ git push
 To abort a transaction (Updating Galaxy, Installing Tools, etc.):
 ```
 user@galaxy04$ ssh g2test@cvmfs0-psu1.galaxyproject.org (from your laptop)
-user@galaxy04$ cvmfs_server abort test.galaxyproject.org (or Main or Reference Data repos)
+g2test@galaxy04$ cvmfs_server abort test.galaxyproject.org (or Main or Reference Data repos)
 ```
 
 To view Galaxy logs to see if it has re-started:
 ```
-user@galaxy04$ ssh g2test@galaxy07.tacc.utexas.edu
-user@galaxy04$ supervisorctl status (to see which Test Galaxy node is running)
-user@galaxy04$ tail -f /srv/galaxy/test/log/zergling0.log (or zergling1)
+user@galaxy04$ ssh root@galaxy07
+root@galaxy07$ journalctl -fu "galaxy-test-gunicorn*"
+
 ```
+
+
+# Old Stuff
+It is unclear if the following is needed or useful.
+
+## Client Build
+
+As of 18.09, the client always needs to be built regardless of branch. This is done by Ansible. If you need to update the client without updating Galaxy itself, you can do so with `ansible-env test client`. Note that client build is done as part of the update procedure, described below.
 
 ## Bugs
 

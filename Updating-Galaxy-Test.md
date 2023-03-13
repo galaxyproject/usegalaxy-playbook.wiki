@@ -39,10 +39,6 @@ user@galaxy04$ git checkout main
 user@galaxy04$ git pull && git submodule update
 user@galaxy04$ ansible-galaxy role install -r requirements.yml   # use --force if role versions have changed
 user@galaxy04$ make test-update
-...
-here it will fail on the gravity restart step after performing the update, ignore
-...
-user@galaxy04$ make test-snapshot && make test-static && make test-restart
 user@galaxy04$ git diff     # verify that none of the mutable configs pulled to the playbook are mangled
 user@galaxy04$ git add -- .
 user@galaxy04$ git commit -m 'Update Test'

@@ -1,0 +1,1 @@
+This is managed via http://statuspage.io, the credentials are in the pass store.

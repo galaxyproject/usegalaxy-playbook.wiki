@@ -21,7 +21,7 @@ Install Ansible per instructions below (see [requirements](AAA-REQUIREMENTS))
 Create virtualenvs like so:
 
 ```console
-$ virtualenv ansible
+$ /opt/rh/rh-python38/root/usr/bin/python3 -m venv ansible
 $ . ./ansible/bin/activate
 (ansible)$ pip install --upgrade pip
 (ansible)$ pip install ansible

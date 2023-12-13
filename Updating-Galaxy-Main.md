@@ -2,6 +2,9 @@
 
 See [[Getting Set Up At TACC]]. Make sure you meet the [requirements](AAA-REQUIREMENTS).
 
+Also make sure you know how to look at the current logs in case something is going sideways.
+Currently this is done by logging into one of the relevant VMs and doing `journalctl -fu 'galaxy-main*'`
+
 ## On Branches
 
 The branch that Galaxy is running is configured in `env/main/group_vars/all/all.yml`. Sometimes this config is set to a specific revision and branch setting is commented out, in those cases you will experience playbook fail if you do not change the revision.

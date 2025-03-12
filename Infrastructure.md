@@ -13,21 +13,27 @@ The following hosts run services for [usegalaxy.org](https://usegalaxy.org) and 
 
 These hosts live under the `.tacc.utexas.edu` domain (but most have aliases under one or more of our domains).  Unless needed for the task you are performing, you should use your own TACC account. See [[Getting Set Up At TACC]].
 
-The admin login (for those with access) for all hosts in this section is `root`.
+Admin privileges (for those with access) for all hosts in this section is via sudo. On Galaxy servers, code is installed as `gxsrc` and run as the appropriate (`g2test`/`g2main`) Galaxy user.
 
 | host | login | purpose | aliases |
 | --- | --- | --- | --- |
-| `galaxy04` | `g2main` (update main) | [CVMFS release manager (stratum 0)](http://cvmfs.readthedocs.io/en/stable/cpt-repo.html) server for the `main.galaxyproject.org` CVMFS repo | [cvmfs0-tacc0.galaxyproject.org](https://cvmfs0-tacc0.galaxyproject.org/)<br/>[main-installer.galaxyproject.org](https://main-installer.galaxyproject.org/) |
-| `galaxy07` | `g2test`<br/>`gxsrc` | Galaxy Test web, jobs, and database server, data manager server | [test.galaxyproject.org](https://test.galaxyproject.org/)<br/>[test-datamanager.galaxyproject.org](https://test-datamanager.galaxyproject.org/) |
-| `galaxy08` | | RabbitMQ and Slurm controller | |
-| `galaxy-web-03`<br/>`galaxy-web-04` | `g2main`<br/>`gxsrc` | Galaxy Main job handlers, also handle Pulsar staging for XSEDE resources with uWSGI and the nginx upload module | [galaxy-web-03.galaxyproject.org](https://galaxy-web-03.galaxyproject.org)<br/>[galaxy-web-04.galaxyproject.org](https://galaxy-web-04.galaxyproject.org) |
-| `galaxy-web-05`<br/>`galaxy-web-06` | `g2main`<br/>`gxsrc` | Galaxy Main web and FTP servers | [usegalaxy.org](https://usegalaxy.org) ([DNS round robin](https://en.wikipedia.org/wiki/Round-robin_DNS) to both VMs)<br/>[galaxy-web-05.galaxyproject.org](https://galaxy-web-05.galaxyproject.org)<br/>[galaxy-web-06.galaxyproject.org](https://galaxy-web-06.galaxyproject.org) |
-| `galaxy-db-02` | `g2main` | Galaxy Main database server | |
-| `roundup49`-`roundup64` | `g2test`<br/>`g2main` | Galaxy cluster nodes | |
+| `galaxy-jump` | your TACC user | "Jump" host to resources inside of TACC, running Ansible, etc. | |
+| `galaxy-test` | `g2test`<br/>`gxsrc` | Galaxy Test web, jobs, and database server | [test.galaxyproject.org](https://test.galaxyproject.org/) |
+| `galaxy-control` | | RabbitMQ and Slurm controller | |
+| `galaxy-cvmfs` | | CVMFS Stratum 1 server | [cvmfs1-tacc0.galaxyproject.org](http://cvmfs1-tacc0.galaxyproject.org/) |
+| `galaxy-main` | `g2main`<br/>`gxsrc` | Galaxy Main load balancer | [galaxy-main.usegalaxy.org](https://galaxy-main.usegalaxy.org) |
+| `galaxy-main1` | `g2main`<br/>`gxsrc` | Galaxy Main web workers, tusd | [galaxy-main1.usegalaxy.org](https://galaxy-main1.usegalaxy.org) |
+| `galaxy-main2` | `g2main`<br/>`gxsrc` | Galaxy Main staging web workers, nginx upload module | [galaxy-main2.usegalaxy.org](https://galaxy-main2.usegalaxy.org) |
+| `galaxy-main3` | `g2main`<br/>`gxsrc` | Galaxy Main job handlers, workflow schedulers | |
+| `galaxy-main4` | `g2main`<br/>`gxsrc` | Galaxy Main web celery | |
+| `galaxy-db` | `g2main` | Galaxy Main database server | |
+| `galaxy-vgp` | `g2main`<br/>`gxsrc` | Galaxy VGP server | [vgp.usegalaxy.org](https://vgp.usegalaxy.org/) |
 
 - The per-host Galaxy Main aliases can be useful for testing the state of each VM independently
-- With the exception of `roundup*` (which are bare metal nodes), the VMs run on TACC's VMWare cluster
+- The VMs run on TACC's VMWare cluster
 - VMs are configured with varying amounts of memory/CPU by purpose
+- Galaxy logs are in journald, accessible on the appropriate VM via your TACC user with `journalctl -u galaxy-*`
+- Galaxy can be restarted by the `gxsrc` user e.g. `systemctl restart galaxy-main-gunicorn@0` or `galaxyctl-main graceful`
 
 ### CVMFS Hosts
 
@@ -35,11 +41,10 @@ These hosts live under the `.galaxyproject.org` domain. CVMFS contents are also 
 
 | host | login | purpose | virtualization host | aliases |
 | --- | --- | --- | --- | --- |
-| `cvmfs0-tacc0` | `g2main` (update main)<br/>`root` (admin) | [CVMFS release manager (stratum 0)](http://cvmfs.readthedocs.io/en/stable/cpt-repo.html) server for the `main.galaxyproject.org` CVMFS repo | TACC VMware cluster | [main-installer.galaxyproject.org](https://main-installer.galaxyproject.org/)<br/>alias of [galaxy04](#usegalaxyorg-resources) |
 | `cvmfs0-psu0` | `g2test` (update data)<br/>`root` (admin) | [CVMFS release manager (stratum 0)](http://cvmfs.readthedocs.io/en/stable/cpt-repo.html) server for the `data.galaxyproject.org` CVMFS repo | [westvleteren](#galaxyprojectorg-resources) | |
-| `cvmfs0-psu1` | `g2test` (update test) | [CVMFS release manager (stratum 0)](http://cvmfs.readthedocs.io/en/stable/cpt-repo.html) server for the `test.galaxyproject.org` CVMFS repo | [smart3](#galaxyprojectorg-resources) | [test-installer.galaxyproject.org](https://test-installer.galaxyproject.org/) |
+| `cvmfs0-psu1` | `g2test` (update test)<br/>`g2main` (update main) | [CVMFS release manager (stratum 0)](http://cvmfs.readthedocs.io/en/stable/cpt-repo.html) server for the `test.galaxyproject.org` and `main.galaxyproject.org` CVMFS repos | [smart3](#galaxyprojectorg-resources) | |
 | `cvmfs1-psu0` | `g2test` (snapshot test/data)<br/>`g2main` (snapshot main)<br/>`root` (admin) | [CVMFS replica server (stratum 1)](http://cvmfs.readthedocs.io/en/stable/cpt-replica.html) server for all `*.galaxyproject.org` CVMFS repos | [thumper](#galaxyprojectorg-resources) | |
-| `cvmfs1-tacc0` | `g2test` (snapshot test/data)<br/>`g2main` (snapshot main)<br/>`centos` (admin) | [CVMFS replica server (stratum 1)](http://cvmfs.readthedocs.io/en/stable/cpt-replica.html) server for all `*.galaxyproject.org` CVMFS repos | [Jetstream](https://jetstream-cloud.org/) @ TACC | |
+| `cvmfs1-tacc0` | `g2test` (snapshot test/data)<br/>`g2main` (snapshot main)<br/> | [CVMFS replica server (stratum 1)](http://cvmfs.readthedocs.io/en/stable/cpt-replica.html) server for all `*.galaxyproject.org` CVMFS repos | galaxy-cvmfs.tacc.utexas.edu | |
 | `cvmfs1-iu0` | `g2test` (snapshot test/data)<br/>`g2main` (snapshot main)<br/>`centos` (admin) | [CVMFS replica server (stratum 1)](http://cvmfs.readthedocs.io/en/stable/cpt-replica.html) server for all `*.galaxyproject.org` CVMFS repos | [Jetstream](https://jetstream-cloud.org/) @ IU | |
 
 ### Distributed Computing Hosts
@@ -47,11 +52,10 @@ These hosts live under the `.galaxyproject.org` domain. CVMFS contents are also 
 | host | login | purpose | notes |
 | --- | --- | --- | --- |
 | `jetstream2.galaxyproject.org` | `rocky` | Pulsar<br/>Slurm controller | [Jetstream2](https://jetstream-cloud.org/) |
-| `jetstream-iu0.galaxyproject.org` | `centos` | Pulsar<br/>Slurm controller | [Jetstream](https://jetstream-cloud.org/) @ IU |
-| `jetstream-tacc0.galaxyproject.org` | `centos` | Pulsar<br/>Slurm controller | [Jetstream](https://jetstream-cloud.org/) @ TACC |
+| `jetstream2-vgp.galaxyproject.org` | `rocky` | Pulsar for vgp.usegalaxy.org | [Jetstream](https://jetstream-cloud.org/) @ IU |
 | `jeltz.galaxyproject.org` | `root` | datacache | Guest of [smart1](#virtualization-hosts) |
-| `login2.stampede2.tacc.utexas.edu` | `xcgalaxy` | Pulsar<br/>Test/Main megablast/lastz and manual submissions | [TACC Stampede2](https://www.tacc.utexas.edu/systems/stampede2), login from `galaxy04` only |
-| `vm027.bridges.psc.edu` | `xcgalaxy` | Pulsar<br/>Large memory tools (Trinity, Unicycler, etc.) | [PSC Bridges](https://www.psc.edu/bridges) |
+| `login3.stampede3.tacc.utexas.edu` | `xcgalaxy` | Pulsar<br/>Test/Main megablast/lastz and manual submissions | [TACC Stampede2](https://www.tacc.utexas.edu/systems/stampede2), login from `galaxy-jump` only |
+| `vm030.bridges2.psc.edu` | `xcgalaxy` | Pulsar<br/>Large memory tools (Trinity, Unicycler, etc.) | [PSC Bridges](https://www.psc.edu/bridges) |
 
 ## galaxyproject.org resources
 

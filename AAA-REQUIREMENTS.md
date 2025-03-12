@@ -1,14 +1,14 @@
-this `ansible` works
+Create a virtualenv (e.g. `python -m venv ansible`) and `pip install ansible` a compatible version. As of now, this `ansible` works:
 
-```
-(ansible) [marten@galaxy04 usegalaxy-playbook]$ ansible --version
-ansible [core 2.13.8]
-  config file = /home/marten/usegalaxy-playbook/ansible.cfg
-  configured module search path = ['/home/marten/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
-  ansible python module location = /home/marten/ansible/lib64/python3.8/site-packages/ansible
-  ansible collection location = /home/marten/usegalaxy-playbook/collections
-  executable location = /home/marten/ansible/bin/ansible
-  python version = 3.8.13 (default, Aug 16 2022, 12:16:29) [GCC 9.3.1 20200408 (Red Hat 9.3.1-2)]
-  jinja version = 3.1.2
+```console
+(ansible)ndc@galaxy-jump% ansible --version
+ansible [core 2.15.13]
+  config file = None
+  configured module search path = ['/home/ndc/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /home/ndc/.virtualenvs/ansible/lib/python3.9/site-packages/ansible
+  ansible collection location = /home/ndc/.ansible/collections:/usr/share/ansible/collections
+  executable location = /home/ndc/.virtualenvs/ansible/bin/ansible
+  python version = 3.9.19 (main, Sep 11 2024, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-2)] (/home/ndc/.virtualenvs/ansible/bin/python)
+  jinja version = 3.1.4
   libyaml = True
 ```

@@ -55,7 +55,9 @@ These hosts live under the `.galaxyproject.org` domain. CVMFS contents are also 
 | `jetstream2-vgp.galaxyproject.org` | `rocky` | Pulsar for vgp.usegalaxy.org | [Jetstream](https://jetstream-cloud.org/) @ IU |
 | `jeltz.galaxyproject.org` | `root` | datacache | Guest of [smart1](#virtualization-hosts) |
 | `login3.stampede3.tacc.utexas.edu` | `xcgalaxy` | Pulsar<br/>Test/Main megablast/lastz and manual submissions | [TACC Stampede2](https://www.tacc.utexas.edu/systems/stampede2), login from `galaxy-jump` only |
-| `vm030.bridges2.psc.edu` | `xcgalaxy` | Pulsar<br/>Large memory tools (Trinity, Unicycler, etc.) | [PSC Bridges](https://www.psc.edu/bridges) |
+| `vm030.bridges2.psc.edu` | `xcgalaxy` | Pulsar | [PSC Bridges-2](https://www.psc.edu/resources/bridges-2/), ssh key in pass `psc/xcgalaxy/ssh/private`, globally accessible |
+| `login01.expanse.sdsc.edu` | `xgalaxy` | Pulsar | [SDSC Expanse](https://www.sdsc.edu/systems/expanse/index.html), user ssh keys, accessible from galaxy-jump |
+| `login01.anvil.rcac.purdue.edu` | `x-xcgalaxy` | Pulsar | [Purdue Anvil](https://www.rcac.purdue.edu/compute/anvil), user ssh keys, globally accessible |
 
 ## galaxyproject.org resources
 
